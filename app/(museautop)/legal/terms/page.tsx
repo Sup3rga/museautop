@@ -26,7 +26,7 @@ const sections = [
     {
         id: "retrait",
         title: "Demande de retrait",
-        text: "Si vous estimez qu'un contenu porte atteinte à vos droits, écrivez à museautop@gmail.com en précisant la page concernée et la nature de votre demande.",
+        text: "Si vous estimez qu'un contenu porte atteinte à vos droits, écrivez à musautop5@gmail.com en précisant la page concernée et la nature de votre demande.",
     },
     {
         id: "usage",

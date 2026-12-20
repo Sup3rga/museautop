@@ -72,7 +72,7 @@ export default function ContactUs(){
                             <div className="contact-info-icon">✉</div>
                             <div>
                                 <p className="contact-info-label">Email</p>
-                                <p className="contact-info-value">museautop@gmail.com</p>
+                                <p className="contact-info-value"><a href="mailto:musautop5@gmail.com">musautop5@gmail.com</a></p>
                             </div>
                         </div>
                         <div className="contact-info-item">

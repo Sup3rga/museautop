@@ -458,19 +458,20 @@ class Articles extends SponsoredData{
     }
 
     static async getThemes(){
-        const list = [];
+        const counts = new Map();
         try{
-            const req = await Pdo.prepare("select distinct theme from articles").execute();
+            const req = await Pdo.prepare("select theme from articles").execute();
             if(req.rowCount){
                 let data;
                 while(data = req.fetch()){
-                    list.push(...(data.theme.split(/ *, */)));
+                    const themes = new Set((data.theme || '').split(/ *, */).filter(Boolean));
+                    themes.forEach((name) => counts.set(name, (counts.get(name) || 0) + 1));
                 }
             }
         }catch (e) {
             Channel.logError(e);
         }
-        return [...new Set(list.filter(Boolean))];
+        return Array.from(counts, ([name, count]) => ({name, count}));
     }
 
     async getSimilars(){

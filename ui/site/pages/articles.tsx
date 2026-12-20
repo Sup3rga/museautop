@@ -4,13 +4,14 @@ import Category from "@/server/data/Category";
 import Articles from "@/server/data/Articles";
 import {motion} from "framer-motion"
 import ArticleCard from "@/ui/site/partials/article-card";
+import ThemeCloud, {ThemeCount} from "@/ui/site/partials/theme-cloud";
 import {useInfiniteScroll} from "@/hooks/use-infinite-scroll";
 
 const PAGE_SIZE = 10;
 
 interface _ArticlesProps{
     totalArticles: number
-    themes: string[]
+    themes: ThemeCount[]
     categories: Category[]
     articles: Articles[]
 }
@@ -36,11 +37,7 @@ export default function ArticlesPage({totalArticles, themes, categories, article
                 {themes.length > 0 && (
                     <aside className="archive-themes" aria-labelledby="archive-themes-title">
                         <h2 id="archive-themes-title">Thèmes</h2>
-                        <ul>
-                            {themes.map((theme) => (
-                                <li key={theme}>{theme}</li>
-                            ))}
-                        </ul>
+                        <ThemeCloud themes={themes}/>
                     </aside>
                 )}
                 <div className="archive-grid">

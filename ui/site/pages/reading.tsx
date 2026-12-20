@@ -57,6 +57,15 @@ export default function Reading({themes, article, sections, similars}: ReadingPr
 
     return (
         <>
+            <div
+                className="reading-progress lg:hidden"
+                style={{width: `${progress}%`}}
+                role="progressbar"
+                aria-label="Progression de lecture"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(progress)}
+            />
             <ReadingHero article={article} themes={themes}/>
             <div className="article-body-layout flex! flex-col! lg:flex-row!">
                 <article ref={contentRef} id="article-content" className="article-content lg:px-8! lg:pt-20! lg:pb-16! px-0! py-8! flex-[3]">

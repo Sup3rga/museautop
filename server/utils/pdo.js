@@ -1,4 +1,5 @@
 const promisify = require('util').promisify;
+const buildStatement = require('./statement');
 
 class PDOResult{
 
@@ -37,59 +38,7 @@ class PDOExecute{
         this.rowCount = 0;
     }
     async execute(arg = []) {
-        let finalSql = '',
-            _ignore = [],
-            _var = '',
-            _count = {
-                simple_quote: 0,
-                quote: 0,
-                ask: 0
-            };
-        for (let i in this.sqlString) {
-            if (this.sqlString[i] === '"' && _count.simple_quote === 0) {
-                _count.quote = (_count.quote + 1) % 2;
-            }
-            if (this.sqlString[i] === "'" && _count.quote === 0) {
-                _count.simple_quote = (_count.simple_quote + 1) % 2;
-            }
-            if (_var.length) {
-                if (/[a-z0-9_]/i.test(this.sqlString[i]) && i * 1 < this.sqlString.length - 1) {
-                    _var += this.sqlString[i];
-                } else {
-                    if (i * 1 === this.sqlString.length - 1 && /[a-z0-9_]/i.test(this.sqlString[i])) {
-                        _var += this.sqlString[i];
-                    }
-                    _var = _var.replace(/^:/, '');
-                    if (!(_var in arg)) {
-                        throw new Error("arguments [ " + _var + " ] is not given !");
-                    }
-                    finalSql += /^[\d]+$/.test(arg[_var]) ? parseFloat(arg[_var]) : [undefined, null].indexOf(arg[_var]) >= 0 ? 'NULL' : "'" + (arg[_var].toString().replace(/'/g, "\\'")) + "'";
-                    _ignore.push(_var);
-                    _var = '';
-                }
-                if (i * 1 === this.sqlString.length - 1 && /[a-z0-9_]/i.test(this.sqlString[i])) {
-                    break;
-                }
-            }
-
-            if (!_var.length && !/:|\?/.test(this.sqlString[i])) {
-                finalSql += this.sqlString[i];
-            }
-
-            if (_count.quote === 0 && _count.simple_quote === 0) {
-                if (this.sqlString[i] === ':') {
-                    _var = this.sqlString[i];
-                }
-                if (this.sqlString[i] === "?") {
-                    if (!(_count.ask in arg)) {
-                        throw new Error("variable bounds do not match with given arguments !");
-                    }
-                    _ignore.push(_count.ask);
-                    finalSql += /^[\d]+$/.test(arg[_count.ask]) ? parseFloat(arg[_count.ask]) : arg[_count.ask] === undefined ? 'NULL' : "'" + (arg[_count.ask].toString().replace(/'/g, "\\'")) + "'";
-                    _count.ask++;
-                }
-            }
-        }
+        const {sql, values} = buildStatement(this.sqlString, arg);
         if(!this.pdo.connected && this.pdo.logError){
             // console.log("[DB ERROR]",{connected: this.pdo.connected, error: this.pdo.logError})
             throw new Error(this.pdo.logError);
@@ -100,7 +49,7 @@ class PDOExecute{
                     if(!$this.pdo.db){
                         await $this.pdo.retryConnection();
                     }
-                    $this.pdo.db.query(finalSql, null, function (err, result){
+                    $this.pdo.db.execute(sql, values, function (err, result){
                         if(err){
                             return rej(err);
                         }
@@ -112,8 +61,8 @@ class PDOExecute{
             return new PDOResult(results);
         }
         if(this.pdo.driver == 'sqlite'){
-            let _run = /^([\s]*)?select/i.test(finalSql);
-            let result = await promisify(this.pdo.db[_run ? 'each' : 'run'])(finalSql);
+            let _run = /^([\s]*)?select/i.test(sql);
+            let result = await promisify(this.pdo.db[_run ? 'each' : 'run'])(sql, values);
             return new PDOResult(result);
         }
     }

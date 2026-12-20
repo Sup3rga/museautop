@@ -61,9 +61,10 @@ class Sys{
             'readingVisible','likesVisible', 'authorVisible',
             'readingVisibilitylimit', 'likesVisibilitylimit',
             'readingVisibleWithCondition', 'likesVisibleWithCondition'
-        ].map((e)=>`'${e + branch}\'`);
+        ].map((e)=>e + branch);
+        const placeholders = settings.map(()=>'?').join(',');
         try{
-            const request = await Pdo.prepare(`select * from sys_pref where metadata in (${settings.join(",")})`).execute();
+            const request = await Pdo.prepare(`select * from sys_pref where metadata in (${placeholders})`).execute(settings);
             if(request.rowCount){
                 let data;
                 while(data = request.fetch()){

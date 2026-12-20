@@ -1,16 +1,16 @@
 "use client";
 
-import Articles from "@/server/data/Articles";
+import type {ArticleSummary} from "@/lib/article-summary";
 import Ressources from "@/ui/utils/Ressources";
 import Link from "next/link";
 import {motion} from "framer-motion";
 
 type ArticleCardProps = {
-    article: Articles;
+    article: ArticleSummary;
     position: number;
 };
 
-function ArticleByline({article}: {article: Articles}) {
+function ArticleByline({article}: {article: ArticleSummary}) {
     if (!article.createdBy) {
         return null;
     }
@@ -18,7 +18,7 @@ function ArticleByline({article}: {article: Articles}) {
     return (
         <p className="story-meta">
             Par {article.createdBy.firstname} {article.createdBy.lastname}, le{' '}
-            {Ressources.getDate(article.createdAt, 'dd/mm/yyyy')}. Lecture de {article.duration} min.
+            {Ressources.getDate(article.postOn, 'dd/mm/yyyy')}. Lecture de {article.duration} min.
         </p>
     );
 }

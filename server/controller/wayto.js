@@ -15,6 +15,7 @@ const privileges = require('../data/Privileges');
 const Client = require("../data/Client");
 const {splitIntoSections} = require('../utils/ArticleSections');
 const {Pdo} = require('../utils/Connect');
+const ArticleArchive = require('../data/ArticleArchive');
 
 const REPORTS_PRIVILEGE = 405;
 // Values are interpolated into SQL: only these constants may ever reach a query.
@@ -1103,7 +1104,7 @@ Wayto.getHomeSummary = async ()=>{
     });
 }
 
-Wayto.getArticlesPageData = async()=>{
+Wayto.getArticlesPageData = async(theme = "")=>{
     return Channel.message({
         error: false,
         message: null,
@@ -1111,8 +1112,7 @@ Wayto.getArticlesPageData = async()=>{
         data: {
             totalArticles: await Articles.getCount(),
             themes: await Articles.getThemes(),
-            categories: await Category.fetchAll(1, 'A', true, true),
-            articles: await Articles.fetchAll(1, true, false, true)
+            firstPage: await ArticleArchive.getPageOrEmpty({theme})
         }
     });
 }

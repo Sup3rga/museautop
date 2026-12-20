@@ -196,8 +196,8 @@ body {
 .archive-masthead { text-align: center; margin-bottom: 40px; }
 .archive-title { font-family: var(--ff-title); font-size: clamp(48px, 9vw, 112px); font-weight: 900; line-height: 1; }
 .archive-count { margin-top: 12px; font-style: italic; color: var(--muted); }
-.archive-themes { margin-bottom: 32px; padding: 16px 0; border-block: 1px solid var(--ink); }
-.archive-themes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.archive-themes { display: none; }
+.archive-theme-break { grid-column: 1 / -1; padding: 24px 0; border-top: 1px solid var(--ink); }
 .theme-cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; text-align: center; font-family: var(--ff-title); line-height: 1.1; }
 .theme-word { max-width: 100%; overflow-wrap: anywhere; }
 .theme-button { font: inherit; color: inherit; background: none; border: 0; padding: 2px 0; cursor: pointer; }
@@ -214,8 +214,9 @@ body {
 @media (min-width: 1024px) {
     .archive-body-split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
     .archive-body-split .archive-grid { grid-column: 1; grid-row: 1; }
-    .archive-themes { grid-column: 2; grid-row: 1; position: sticky; top: 130px; max-height: calc(100vh - 150px); overflow-y: auto; margin: 0; padding: 0 0 0 24px; border-block: 0; border-left: 1px solid var(--ink); }
-    .archive-themes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 16px; text-align: center; font-family: var(--ff-title); font-size: 22px; font-weight: 900; }
+    .archive-theme-break { display: none; }
+    .archive-themes { display: block; grid-column: 2; grid-row: 1; position: sticky; top: 130px; max-height: calc(100vh - 150px); overflow-y: auto; margin: 0; padding: 0 0 0 24px; border-block: 0; border-left: 1px solid var(--ink); }
+    .archive-themes h2 { margin-bottom: 16px; text-align: center; font-family: var(--ff-title); font-size: 22px; font-weight: 900; }
 }
 .archive-grid { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
 .story-lead { grid-column: 1 / -1; padding-bottom: 48px; border-bottom: 1px solid var(--ink); }

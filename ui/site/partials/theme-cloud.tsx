@@ -28,10 +28,11 @@ type ThemeCloudProps = {
     themes: ThemeCount[];
     activeTheme: string;
     onSelect: (theme: string) => void;
+    scale?: ThemeCount[];
 };
 
-export default function ThemeCloud({themes, activeTheme, onSelect}: ThemeCloudProps) {
-    const counts = themes.map((theme) => theme.count);
+export default function ThemeCloud({themes, activeTheme, onSelect, scale = themes}: ThemeCloudProps) {
+    const counts = scale.map((theme) => theme.count);
     const min = Math.min(...counts);
     const max = Math.max(...counts);
 

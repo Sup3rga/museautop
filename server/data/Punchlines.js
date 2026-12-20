@@ -303,7 +303,7 @@ class Punchlines extends StatsData{
             arg = {limit};
         if(src){
             queue = 'where created_by=:p1 and created_at=:p2';
-            arg = {p1: src.createdBy, p2: new AkaDatetime(src.createdAt).getDateTime()};
+            arg = {limit, p1: src.createdBy, p2: new AkaDatetime(src.createdAt).getDateTime()};
         }
         if(_public){
             // queue = (src ? " and" : "where") + " published=1"

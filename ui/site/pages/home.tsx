@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Articles from "@/server/data/Articles";
 import Punchlines from "@/server/data/Punchlines";
+import Ressources from "@/ui/utils/Ressources";
 import Headlines from "@/ui/site/components/headlines";
 import PunchlinePreview from "@/ui/site/components/punchline_preview";
 
@@ -19,9 +20,10 @@ function FrontStory({article}: {article: Articles}) {
             <div className="story-body">
                 <p className="rubric">{article.category.name}</p>
                 <h2 className="story-title">{article.title}</h2>
-                {article.createdBy && (
-                    <p className="story-meta">Par {article.createdBy.firstname} {article.createdBy.lastname}</p>
-                )}
+                <p className="story-meta">
+                    {article.createdBy && <>Par {article.createdBy.firstname} {article.createdBy.lastname}, le </>}
+                    {Ressources.getDate(article.postOn, 'dd/mm/yyyy')}
+                </p>
             </div>
         </Link>
     );

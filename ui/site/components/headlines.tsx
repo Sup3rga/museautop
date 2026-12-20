@@ -2,6 +2,7 @@
 import Link from "next/link";
 import {motion} from "framer-motion";
 import Articles from "@/server/data/Articles";
+import Ressources from "@/ui/utils/Ressources";
 
 export default function Headlines({headLines} : {headLines: Articles}){
     return (
@@ -15,9 +16,10 @@ export default function Headlines({headLines} : {headLines: Articles}){
                 <p className="rubric">{headLines.category.name}</p>
                 <h1 className="story-title">{headLines.title}</h1>
                 <p className="story-dek">{headLines.resume}</p>
-                {headLines.createdBy && (
-                    <p className="story-meta">Par {headLines.createdBy.firstname} {headLines.createdBy.lastname}</p>
-                )}
+                <p className="story-meta">
+                    {headLines.createdBy && <>Par {headLines.createdBy.firstname} {headLines.createdBy.lastname}, le </>}
+                    {Ressources.getDate(headLines.postOn, 'dd/mm/yyyy')}
+                </p>
             </div>
         </Link>
     )

@@ -1,23 +1,19 @@
 "use client";
 
-import {useState} from "react";
-import Category from "@/server/data/Category";
-import Articles from "@/server/data/Articles";
 import ArticleResults from "@/ui/site/partials/article-results";
 import ThemeCloud, {ThemeCount} from "@/ui/site/partials/theme-cloud";
-import {filterArticles} from "@/lib/article-search";
+import {useArticleArchive} from "@/hooks/use-article-archive";
+import type {ArticlePage} from "@/lib/article-summary";
 
 interface _ArticlesProps{
     totalArticles: number
     themes: ThemeCount[]
-    categories: Category[]
-    articles: Articles[]
+    firstPage: ArticlePage
     initialTheme: string
 }
-export default function ArticlesPage({totalArticles, themes, categories, articles, initialTheme} : _ArticlesProps){
-    const [query, setQuery] = useState("");
-    const [theme, setTheme] = useState(initialTheme);
-    const results = filterArticles(articles, query, theme);
+export default function ArticlesPage({totalArticles, themes, firstPage, initialTheme} : _ArticlesProps){
+    const archive = useArticleArchive(firstPage, initialTheme);
+    const {query, setQuery, theme, setTheme} = archive;
     const isFiltered = query.trim() !== "" || theme !== "";
     const emptyMessage = isFiltered
         ? "Aucun article ne correspond. Essayez un autre mot ou retirez le thème."
@@ -38,20 +34,12 @@ export default function ArticlesPage({totalArticles, themes, categories, article
                 </form>
                 {isFiltered && (
                     <p className="archive-status" role="status">
-                        {results.length} résultat(s){theme && ` pour #${theme}`}
+                        {archive.isSearching ? "Recherche…" : `${archive.total} résultat(s)`}
+                        {theme && ` pour #${theme}`}
                         <button type="button" onClick={() => { setQuery(""); setTheme(""); }}>Tout afficher</button>
                     </p>
                 )}
             </header>
-
-            <div className="filter-bar hidden!">
-                <button className="filter-chip active">Tout</button>
-                {
-                    categories.map((category)=>(
-                        <button className="filter-chip" key={category.id}>{category.name}</button>
-                    ))
-                }
-            </div>
 
             <div className={themes.length > 0 ? "archive-body archive-body-split" : "archive-body"}>
                 {themes.length > 0 && (
@@ -60,7 +48,16 @@ export default function ArticlesPage({totalArticles, themes, categories, article
                         <ThemeCloud themes={themes} activeTheme={theme} onSelect={setTheme}/>
                     </aside>
                 )}
-                <ArticleResults key={`${theme}|${query}`} articles={results} emptyMessage={emptyMessage}/>
+                <ArticleResults
+                    articles={archive.articles}
+                    hasMore={archive.hasMore}
+                    hasError={archive.hasError}
+                    loadMore={archive.loadMore}
+                    emptyMessage={emptyMessage}
+                    themes={themes}
+                    activeTheme={theme}
+                    onSelectTheme={setTheme}
+                />
             </div>
         </div>
 

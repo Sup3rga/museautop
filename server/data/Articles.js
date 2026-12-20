@@ -353,7 +353,7 @@ class Articles extends SponsoredData{
             return Channel.message({code: code.INVALID});
         }
         try {
-            await Pdo.prepare("delete from articles where id=?")
+            await Pdo.prepare("delete from articles where id=:id")
                 .execute({id: this.id});
         }catch(e){
             return Channel.logError(e).message({code: code.INTERNAL});

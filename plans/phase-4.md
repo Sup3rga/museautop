@@ -15,5 +15,4 @@
 
 - Pas de `any`. `'use client'` en haut.
 - Validation côté client (Zod) avant submit.
-- APRÈS chaque fichier : `npm run build 2>&1 | tail -20`.
 - Diff ≤ 150 lignes/fichier.   

@@ -470,7 +470,7 @@ class Articles extends SponsoredData{
         }catch (e) {
             Channel.logError(e);
         }
-        return list;
+        return [...new Set(list.filter(Boolean))];
     }
 
     async getSimilars(){

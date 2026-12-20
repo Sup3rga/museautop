@@ -58,7 +58,7 @@ export default function Reading({themes, article, sections, similars}: ReadingPr
         <>
             <ReadingHero article={article} themes={themes}/>
             <div className="article-body-layout flex! flex-col! lg:flex-row!">
-                <article ref={contentRef} id="article-content" className="article-content lg:px-18! lg:pt-20! lg:pb-16! p-8! flex-[3]">
+                <article ref={contentRef} id="article-content" className="article-content lg:px-8! lg:pt-20! lg:pb-16! p-8! flex-[3]">
                     <ReadingBody key={article.slug} slug={article.slug} coverPath={article.caption} sections={sections}/>
                     <ArticleFooter article={article} themes={allThemes}/>
                 </article>

@@ -13,6 +13,7 @@ const {promisify} = require('util');
 const defaultQuery = ['cmid', 'bhid','cmtk'];
 const privileges = require('../data/Privileges');
 const Client = require("../data/Client");
+const {splitIntoSections} = require('../utils/ArticleSections');
 
 const Wayto = {};
 

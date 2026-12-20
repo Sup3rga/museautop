@@ -16,31 +16,36 @@ function ArticleByline({article}: {article: Articles}) {
     }
 
     return (
-        <p className="article-row-meta">
-            {`${article.createdBy.firstname} ${article.createdBy.lastname}`} &nbsp;·&nbsp;
-            {Ressources.getDate(article.createdAt, 'dd/mm/yyyy')} &nbsp;·&nbsp;
-            {article.duration} min.
+        <p className="story-meta">
+            Par {article.createdBy.firstname} {article.createdBy.lastname}, le{' '}
+            {Ressources.getDate(article.createdAt, 'dd/mm/yyyy')}. Lecture de {article.duration} min.
         </p>
     );
 }
 
 export default function ArticleCard({article, position}: ArticleCardProps) {
-    const isFirst = position === 1;
+    let variant = 'story story-river';
+    if (position === 1) {
+        variant = 'story story-lead';
+    } else if (position <= 5) {
+        variant = 'story story-quad';
+    }
 
     return (
-        <Link href={`/articles/${article.slug}`} className="article-row">
-            <span className="article-row-num">{position.toString().padStart(2, '0')}</span>
-            <div className="article-row-body">
-                <div className="article-row-content">
-                    <motion.p layoutId={`article-themes-${article.id}`} className="article-row-tag">{article.category.name} · {article.theme}</motion.p>
-                    <h3 className="article-row-title">{article.title}</h3>
-                    <ArticleByline article={article}/>
-                </div>
-                <motion.div
-                    layoutId={`article-image-${article.id}`}
-                    className={`article-row-img ${isFirst ? 'first-image' : ''} bg-cover!`}
-                    style={{backgroundImage: `url(${article.caption})`}}
-                />
+        <Link href={`/articles/${article.slug}`} className={variant}>
+            <motion.div
+                layoutId={`article-image-${article.id}`}
+                className="story-cover"
+                style={{backgroundImage: `url(${article.caption})`}}
+            />
+            <div className="story-body">
+                <motion.p layoutId={`article-themes-${article.id}`} className="story-kicker">
+                    <span>{article.category.name}</span>
+                    <span>{article.theme}</span>
+                </motion.p>
+                <h2 className="story-title">{article.title}</h2>
+                {(position === 1 || position > 5) && <p className="story-dek">{article.resume}</p>}
+                <ArticleByline article={article}/>
             </div>
         </Link>
     );

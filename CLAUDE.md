@@ -13,4 +13,4 @@
 ## Session
 - Ne pas expliquer. Juste écrire les fichiers.
 - Ne lire QUE les fichiers à modifier. Pas de scan du projet.
-- Build une seule fois à la fin de la phase, pas après chaque fichier.   
+- Build une seulement lorsque je te le demande.   

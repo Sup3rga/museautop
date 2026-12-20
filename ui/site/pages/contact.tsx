@@ -62,7 +62,6 @@ export default function ContactUs(){
             <div className="contact-layout flex! flex-col! lg:flex-row!">
                 <div className="contact-left flex-[3]">
                     <div>
-                        <p className="section-label mb-[24px]">04 — Nous écrire</p>
                         <h1 className="contact-title">Dites-<br/>nous <em>tout.</em></h1>
                         <p className="contact-desc">Une suggestion, une collaboration, un article que vous voulez voir
                             publié — on est là. Réponse sous 48 h.</p>
@@ -112,7 +111,6 @@ export default function ContactUs(){
                             }
                         </p>
                     </div>
-                    <p className="section-label mb-[40px]">Formulaire de contact</p>
 
                     <div className="form-row">
                         <div className="form-group">
@@ -151,7 +149,7 @@ export default function ContactUs(){
                     </div>
 
                     <div className="form-submit">
-                        <button className="btn-primary" onClick={submit}>Envoyer →</button>
+                        <button className="btn-primary" onClick={submit}>Envoyer</button>
                         <p className="form-note">Vos données ne sont jamais partagées.</p>
                     </div>
                 </div>

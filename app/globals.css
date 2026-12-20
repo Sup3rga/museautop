@@ -1,12 +1,17 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* Not inline: utilities read var(--spacing), so a scope can change it */
+@theme {
+  --spacing: 0.5rem;
+}
+
 @theme inline {
   --color-surface: var(--muted);
-  --spacing: 0.5rem;
   --radius-button: 6px;
   --radius-card: 10px;
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -134,3 +139,14 @@
   }
 }
 
+
+/* Admin panel: overrides the shadcn variables that HeroUI also reads */
+.admin-theme {
+  --spacing: 0.25rem;
+  --accent: #12172d;
+  --accent-foreground: #ffffff;
+  --color-accent-hover: #262d4d;
+  --muted: #5b6075;
+  --field-placeholder: #6b6f7e;
+  --focus: #12172d;
+}

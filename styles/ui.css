@@ -33,11 +33,13 @@
 }
 
 /* line 33, ../../sass/ui.scss */
+@layer base {
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
   /*position: relative;*/
+}
 }
 
 /**

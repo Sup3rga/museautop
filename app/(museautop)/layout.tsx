@@ -19,14 +19,19 @@ export default async function RootLayout({
         <AnimatePresence mode={"wait"}>
             {children}
         </AnimatePresence>
-        <footer className={"flex flex-col-reverse lg:flex-row gap-2 lg:gap-0.5"}>
-          <div className="footer-logo"><span>●</span> {Ressources.getProjectName()}</div>
-          <p className="footer-copy">© 2025 {Ressources.getProjectName()} — Tous droits réservés</p>
+        <footer className="site-footer">
+          <p className="footer-logo">{Ressources.getProjectName()}</p>
           <ul className="footer-nav">
             <li><Link href="/">Accueil</Link></li>
             <li><Link href="/articles">Articles</Link></li>
-            <li><Link href="/contact-us">Punchlines</Link></li>
+            <li><Link href="/punchlines">Punchlines</Link></li>
+            <li><Link href="/contact-us">Contactez-nous</Link></li>
           </ul>
+          <div className="footer-legal">
+            <Link href="/legal/privacy">Confidentialité</Link>
+            <Link href="/legal/terms">Conditions d&apos;utilisation</Link>
+            <span>© 2026 {Ressources.getProjectName()}. Tous droits réservés.</span>
+          </div>
         </footer>
       </>
   );

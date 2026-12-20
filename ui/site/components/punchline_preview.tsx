@@ -7,17 +7,9 @@ export default function PunchlinePreview({punchline, className} : {punchline: Pu
     return (
         <Link href={"/punchlines/"+punchline.slug}>
             <motion.div layoutId={"punchline-"+punchline.id} className={`mini-punch-card ${className}`}>
-                <div className="mini-punch-card::before"></div>
-                <p className="mini-punch-text">"{punchline.punchline}"</p>
+                <p className="mini-punch-text">« {punchline.punchline} »</p>
                 <p className="mini-punch-artist">{punchline.artist}</p>
-                <p className="mini-punch-artist" style={{
-                    fontSize: "0.6rem",
-                    opacity:0.4,
-                    marginTop: "2px",
-                    fontFamily: "var(--ff-mono)",
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase"
-                }}>{punchline.title} — {punchline.year}</p>
+                <p className="mini-punch-source">{punchline.title}, {punchline.year}</p>
             </motion.div>
         </Link>
     )

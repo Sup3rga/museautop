@@ -157,15 +157,15 @@ export default class Inbox extends AlertableComponent{
             text.push(this.state.message[i]);
         }
         return (
-            <div className="ui-container ui-fluid ui-unwrap ui-relative ui-column inbox">
-                <div className="ui-container ui-size-fluid header h-auto!">
-                    <div className="ui-container ui-size-fluid ui-vertical-center ui-unwrap">
-                        <div className="ui-container ui-size-8 name">
+            <div className="inbox flex h-full w-full flex-col gap-3 p-3 md:p-4">
+                <div className="flex flex-col gap-1 border-b border-[#eeeef0] pb-3">
+                    <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0 truncate text-xl font-bold text-[#12172d]">
                             {this.state.firstname+ ' ' + this.state.lastname}
                         </div>
                         {
                             this.state.openReplier ? null :
-                            <div className="ui-container ui-size-4 actions">
+                            <div className="flex shrink-0 gap-1">
                                 {
                                     !Management.isGranted(201) ? null:
                                     <AdminIconButton label="Répondre" onClick={()=>this.changeValue('openReplier', true)}>
@@ -181,40 +181,40 @@ export default class Inbox extends AlertableComponent{
                             </div>
                         }
                     </div>
-                    <div className="ui-container ui-size-fluid reference">
-                        <span className="ui-element data">
+                    <div className="flex flex-wrap gap-x-4 text-sm text-[#5b6075]">
+                        <span>
                             &lt;{this.state.client.mail}&gt;
                         </span>
-                        <span className="ui-element data">
+                        <span>
                             {Management.getDateString(this.state.postOn)}
                         </span>
                     </div>
                 </div>
-                <div className="ui-container ui-fluid ui-relative body ui-no-scroll">
-                    <div className="ui-element ui-fluid ui-scroll-y discussion">
-                        <div className="ui-container ui-size-fluid message">
+                <div className="body relative min-h-0 flex-1 overflow-hidden">
+                    <div className="flex h-full flex-col gap-3 overflow-y-auto">
+                        <div className="rounded-2xl border border-[#e7e8ee] bg-white/80 p-4 whitespace-normal">
                             {text}
                         </div>
                         {
                             this.state.replies.map((data,key)=>{
                                 return (
-                                    <div key={key} className="ui-container ui-size-fluid reply">
-                                        <div className="ui-container ui-size-fluid header h-auto!">
-                                            <div className="ui-container ui-size-fluid ui-vertical-center">
+                                    <div key={key} className="ml-6 rounded-2xl border border-[#e7e8ee] bg-white/80 p-4">
+                                        <div className="mb-3 flex flex-col gap-1 border-b border-[#eeeef0] pb-2 text-sm text-[#5b6075]">
+                                            <div className="flex items-center gap-2 font-bold text-[#12172d]">
                                                 <Icon icon="reply"/>
-                                                <span className="ui-element subject">
+                                                <span>
                                                     {data.object}
                                                 </span>
                                             </div>
-                                            <div className="ui-container ui-size-fluid by">
+                                            <div>
                                                 <strong>Par : </strong>
                                                 {data.createdBy.firstname+ ' ' +data.createdBy.lastname}
                                             </div>
-                                            <div className="ui-container ui-size-fluid date">
+                                            <div>
                                                 {Management.getDateString(data.createdAt)}
                                             </div>
                                         </div>
-                                        <div className="ui-container ui-size-fluid message">
+                                        <div>
                                             {parser(data.body)}
                                         </div>
                                     </div>
@@ -222,15 +222,15 @@ export default class Inbox extends AlertableComponent{
                             })
                         }
                     </div>
-                    <div className={"ui-container ui-column ui-unwrap ui-fluid ui-absolute ui-all-close replier "+(this.state.openReplier ? 'open' : '')}>
-                        <div className="ui-container ui-size-fluid header h-auto!">
-                            <div className="ui-container ui-size-fluid ui-spaced flex!">
-                                <div className="ui-element ui-size-3 ui-md-size-2">
+                    <div className={"replier absolute inset-0 flex flex-col gap-3 bg-white "+(this.state.openReplier ? 'open' : '')}>
+                        <div className="flex flex-col gap-2">
+                            <div className="flex items-center justify-between">
+                                <div>
                                     <AdminIconButton label="Fermer" onClick={()=>this.changeValue('openReplier', false)}>
                                         <Icon icon="times"/>
                                     </AdminIconButton>
                                 </div>
-                                <div className="ui-element ui-size-3 ui-md-size-2 ui-horizontal-right">
+                                <div>
                                     <AdminIconButton label="Envoyer"
                                         onClick={()=>this.reply()}
                                         disabled={
@@ -243,16 +243,16 @@ export default class Inbox extends AlertableComponent{
                                     </AdminIconButton>
                                 </div>
                             </div>
-                            <div className="ui-container ui-size-fluid">
+                            <div>
                                 <AdminTextField
                                     placeholder={"Le sujet du message"}
-                                    className="ui-size-fluid"
+                                    className="w-full"
                                     value={this.state.replySubject}
                                     onChange={(e)=>this.changeValue('replySubject', e.target.value)}
                                 />
                             </div>
                         </div>
-                        <div className="ui-container ui-fluid editor">
+                        <div className="editor min-h-0 flex-1 overflow-y-auto">
                             <Editor
                                 data={this.state.replyText}
                                 onUpload={ async (file) => {

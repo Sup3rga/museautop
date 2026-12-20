@@ -26,7 +26,7 @@ export function AdminMenu({ el, onClose, onClick, list }: AdminMenuProps) {
         {list.map((item, index) => (
           <button key={index} type="button"
             onClick={(event) => { onClick?.(event); item.click?.(event, onClose); }}
-            className={`flex min-h-10! cursor-pointer items-center gap-3 rounded-xl! border-0 bg-transparent px-3 text-left text-sm hover:bg-[#d3bcff]/30 ${item.className ?? ''}`}>
+            className={`flex min-h-9! cursor-pointer items-center gap-3 rounded-xl! border-0 bg-transparent px-3 text-left text-sm hover:bg-[#d3bcff]/30 ${item.className ?? ''}`}>
             {item.component ?? <>{item.icon}<span>{item.label}</span></>}
           </button>
         ))}

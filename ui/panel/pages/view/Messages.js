@@ -78,16 +78,14 @@ export default class Messages extends AlertableComponent{
     render() {
         if(this.block = this.blockRender()) return this.block;
         return (
-            <div className="ui-container ui-fluid ui-unwrap ui-column messages">
-                <div className="ui-container ui-size-fluid header h-auto!">
-                    <h1 className="ui-container ui-size-fluid">
-                       Messagerie
-                    </h1>
+            <div className="flex h-full w-full flex-col gap-3 p-3 md:p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                    <h1 className="mr-auto text-xl font-bold text-[#12172d]">Messagerie</h1>
                     <AdminChip
                         variant={this.state.perdate ? 'filled' : 'outlined'}
                         icon={<Icon mode="ion" icon={this.state.perdate ? "eye" : 'eye-disabled'}/>}
                         label="Par Date"
-                        className={"sort-chip"}
+                        className="cursor-pointer"
                         onClick={()=>{
                             this.changeValue('pername', false);
                             this.changeValue('perdate', !this.state.perdate)
@@ -97,7 +95,7 @@ export default class Messages extends AlertableComponent{
                         variant={this.state.pername ? 'filled' : 'outlined'}
                         icon={<Icon mode="ion" icon={this.state.pername ? "eye" : 'eye-disabled'}/>}
                         label="Par nom du client"
-                        className={"sort-chip"}
+                        className="cursor-pointer"
                         onClick={()=>{
                             this.changeValue('perdate', false);
                             this.changeValue('pername', !this.state.perdate)
@@ -105,11 +103,11 @@ export default class Messages extends AlertableComponent{
                     />
                     <AdminChip
                         icon={<Icon icon={this.state.desc ? 'sort-alpha-down' : 'sort-alpha-down-alt'}/>}
-                        className={"sort-chip icon"}
+                        className="cursor-pointer"
                         onClick={()=>this.changeValue('desc', !this.state.desc)}
                     />
                 </div>
-                <div className="ui-element ui-fluid ui-scroll-y list">
+                <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-[#e7e8ee] bg-white/80 p-2">
                     {
                         !this.state.list.length ?
                          <EmptyView

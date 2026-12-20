@@ -141,7 +141,8 @@
 
 
 /* Admin panel: overrides the shadcn variables that HeroUI also reads */
-.admin-theme {
+.admin-theme,
+body:has(.admin-theme) {
   --spacing: 0.25rem;
   --accent: #12172d;
   --accent-foreground: #ffffff;
@@ -149,4 +150,24 @@
   --muted: #5b6075;
   --field-placeholder: #6b6f7e;
   --focus: #12172d;
+}
+
+/* styles/web.css forces 50px on every button, which oversizes admin controls */
+body:has(.admin-theme) button:where(:not(.primary-theme)) {
+  min-height: 0;
+}
+
+/* Admin panel: finish applied on top of the legacy view styles */
+body:has(.admin-theme) .message-row {
+  border-radius: 0.875rem;
+  transition: background-color 0.15s;
+}
+
+body:has(.admin-theme) .message-row:hover {
+  background: #e3ebff;
+}
+
+body:has(.admin-theme) :is(a, button):focus-visible {
+  outline: 2px solid #12172d;
+  outline-offset: 2px;
 }

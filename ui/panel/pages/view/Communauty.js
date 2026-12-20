@@ -17,7 +17,7 @@ function ManagerRow(props){
     const {modifier = null, state = null} = props;
     // console.log('[Props]',props);
     return (
-        <div className="ui-container ui-size-fluid row">
+        <div className="row w-full">
            <UserRow
              name={props.firstname+' ' +props.lastname}
              link={Ressources.setupRef("/communauty/usr/"+props.id)}
@@ -57,7 +57,7 @@ function ManagerRow(props){
              ]}
              info={
                  !props.active ?
-                 <div className="ui-container ui-size-fluid status ui-vertical-center">
+                 <div className="status flex items-center gap-1 text-sm text-[#c42b3a]">
                      <Icon icon="lock"/> compte bloqué
                  </div>
                  :
@@ -68,7 +68,7 @@ function ManagerRow(props){
                              variant="filled"
                              key={key}
                              label={status}
-                             className="m-[.2em]"
+                             className="m-0.5"
                          />
                      })
              }
@@ -161,16 +161,16 @@ export default class Communauty extends AlertableComponent{
         if(this.block = this.blockRender()) return this.block;
         let ttl = 0;
         return (
-            <div className="ui-container ui-fluid communauty">
-                <div className="ui-container ui-fluid ui-unwrap ui-column">
-                    <div className="ui-container ui-size-fluid header ui-vertical-center">
+            <div className="communauty flex h-full w-full flex-col">
+                <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 md:p-4">
+                    <div className="flex items-center">
                         <Field placeholder="Recherchez quelqu'un"
-                            className="field ui-size-4"
+                            className="field w-full sm:w-72"
                             value={this.state.name}
                             onChange={(e)=>this.changeValue('name',e.target.value)}
                         />
                     </div>
-                    <div className="ui-element ui-fluid ui-scroll-y list">
+                    <div className="list min-h-0 flex-1 overflow-y-auto rounded-2xl border border-[#e7e8ee] bg-white/80 p-2 pb-20">
                         {
                             !this.state.list.length ?
                              <EmptyView

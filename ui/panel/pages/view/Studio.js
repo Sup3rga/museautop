@@ -14,10 +14,11 @@ class Punchline extends AlertableComponent{
     render() {
         return (
             <Link href={'./studio/new/'+this.props.id}
-                className={'punchline ' +this.props.className}
+                className="block overflow-hidden rounded-2xl border border-[#d9dbe4] bg-[#eeeef0] transition-shadow hover:shadow-lg"
             >
-                <img className="ui-container"
+                <img className="aspect-square w-full object-contain"
                     src={this.props.caption}
+                    alt=""
                 />
             </Link>
         )
@@ -77,44 +78,37 @@ export default class Studio extends AlertableComponent{
         if(this.block = this.blockRender()) return this.block;
         const empty = (text="Aucune carte de punchline n'a été créée.")=>{
             console.log('Empty',text);
-            return <EmptyView
-                icon={<Icon icon="id-card-alt"/>}
-                text={text}
-            />
+            return <div className="col-span-full">
+                <EmptyView
+                    icon={<Icon icon="id-card-alt"/>}
+                    text={text}
+                />
+            </div>
         };
         let nbr = 0;
         return (
-            <div className="ui-container ui-size-fluid ui-fluid-height presentation studio-grid">
-                <div className="ui-container ui-size-fluid ui-unwrap grid-filter ui-vertical-center ui-height-2">
-                    <div className="ui-element field-group ui-size-3">
-                        <Writing.RenderSelect
-                            className="ui-element ui-size-fluid field"
-                            label = "Catégorie"
-                            value = {this.state.category}
-                            onChange={(e)=>this.changeValue('category', e.target.value)}
-                            list = {this.state.categories}
-                        />
-                    </div>
-                    <div className="ui-element field-group ui-size-3">
-                        <Writing.RenderSelect
-                            className="ui-element ui-size-fluid field"
-                            label = "Artiste"
-                            value = {this.state.artist}
-                            onChange={(e)=>this.changeValue('artist', e.target.value)}
-                            list = {this.state.artists}
-                        />
-                    </div>
-                    <div className="ui-element field-group ui-size-3">
-                        <Writing.RenderSelect
-                            className="ui-element ui-size-fluid field"
-                            label = "Année"
-                            value = {this.state.year}
-                            onChange={(e)=>this.changeValue('year', e.target.value)}
-                            list = {this.state.years}
-                        />
-                    </div>
+            <div className="flex h-full w-full flex-col gap-3 p-3 md:p-4">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <Writing.RenderSelect
+                        label = "Catégorie"
+                        value = {this.state.category}
+                        onChange={(e)=>this.changeValue('category', e.target.value)}
+                        list = {this.state.categories}
+                    />
+                    <Writing.RenderSelect
+                        label = "Artiste"
+                        value = {this.state.artist}
+                        onChange={(e)=>this.changeValue('artist', e.target.value)}
+                        list = {this.state.artists}
+                    />
+                    <Writing.RenderSelect
+                        label = "Année"
+                        value = {this.state.year}
+                        onChange={(e)=>this.changeValue('year', e.target.value)}
+                        list = {this.state.years}
+                    />
                 </div>
-                <div className="ui-container ui-size-fluid ui-height-10 studio-grid">
+                <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 content-start gap-3 overflow-y-auto pb-20 sm:grid-cols-3 lg:grid-cols-4">
                     {
                         !this.state.punchlines.length ? empty() :
                         this.state.punchlines.map((data)=>{
@@ -130,7 +124,6 @@ export default class Studio extends AlertableComponent{
                                 id={data.slug}
                                 key={data.id}
                                 caption={data.card.path}
-                                className="ui-container"
                             />
                         })
                     }

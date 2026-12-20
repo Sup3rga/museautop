@@ -25,7 +25,7 @@ export function AdminComboBox(props: AdminComboBoxProps) {
       onInputChange={(text) => props.onChange?.({ target: { value: text } })}>
       {label && <Label>{label}</Label>}
       <ComboBox.InputGroup>
-        <InputGroup className="min-h-10 w-full rounded-xl border border-[#d9dbe4] bg-white shadow-none">
+        <InputGroup className="min-h-9 w-full rounded-xl border border-[#d9dbe4] bg-white shadow-none">
           {startIcon && <InputGroup.Prefix>{startIcon}</InputGroup.Prefix>}
           <InputGroup.Input type={type} className="w-full" onBlur={props.onBlur}
             placeholder={placeholder === undefined ? undefined : String(placeholder)} />

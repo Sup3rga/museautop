@@ -98,10 +98,10 @@ export default class UserInfo extends AlertableComponent{
     render() {
         if(this.block = this.blockRender()) return this.block;
         return (
-            <div className="ui-container ui-fluid ui-scroll-y usr ui-horizontal-center">
-                <div className="ui-element ui-size-fluid ui-md-size-6 ui-horizontal-left">
-                    <div className="ui-container ui-size-fluid id-box ui-horizontal-center">
-                        <div className="ui-element">
+            <div className="usr h-full w-full overflow-y-auto p-3 md:p-4">
+                <div className="mx-auto flex w-full max-w-2xl flex-col gap-3">
+                    <div className="id-box flex flex-col items-center gap-2 rounded-2xl border border-[#e7e8ee] bg-white/80 p-6 text-center">
+                        <div className="relative">
                             <AdminAvatar className="avatar" src={this.state.avatar} overlay={
                                 !this.state.avatarUploading ? null :
                                 <div className="ui-container ui-absolute  mask ui-fluid ui-all-center">
@@ -129,14 +129,14 @@ export default class UserInfo extends AlertableComponent{
                                 </>
                             }
                         </div>
-                        <div className="ui-container ui-size-fluid name ui-all-center">
+                        <div className="name flex items-center justify-center gap-2 text-xl font-bold text-[#12172d]">
                             {this.state.firstname+', '+this.state.lastname}
                             {this.state.createdBy ? null : <Icon icon="shield-alt"/>}
                         </div>
-                        <div className="ui-container ui-size-fluid since ui-horizontal-center">
+                        <div className="since text-sm text-[#5b6075]">
                             Membre depuis {Management.getDateString(this.state.createdAt, false)}
                         </div>
-                        <div className="ui-container ui-size-fluid ui-horizontal-center">
+                        <div>
                             <AdminButton
                                 startIcon={ <Icon icon="pen"/>}
                                 className="mui-button"
@@ -146,38 +146,38 @@ export default class UserInfo extends AlertableComponent{
                             </AdminButton>
                         </div>
                     </div>
-                    <div className="ui-container ui-size-fluid infos">
-                        <div className="ui-container row ui-size-fluid">
+                    <div className="infos flex flex-col rounded-2xl border border-[#e7e8ee] bg-white/80 px-4 py-2">
+                        <div className="flex items-center gap-3 py-2 text-[#12172d]">
                             <Icon icon="sms"/>
-                            <div className="ui-element ui-size">
+                            <div className="min-w-0 break-words">
                                 {this.state.mail}
                             </div>
                         </div>
-                        <div className="ui-container row ui-size-fluid">
+                        <div className="flex items-center gap-3 py-2 text-[#12172d]">
                             <Icon icon="at"/>
-                            <div className="ui-element ui-size">
+                            <div className="min-w-0 break-words">
                                 {this.state.nickname}
                             </div>
                         </div>
-                        <div className="ui-container row ui-size-fluid">
+                        <div className="flex items-center gap-3 py-2 text-[#12172d]">
                             <Icon icon="phone"/>
-                            <div className="ui-element ui-size">
+                            <div className="min-w-0 break-words">
                                 {this.state.phone}
                             </div>
                         </div>
                         {
                             !this.state.createdBy ? null :
-                            <div className="ui-container row ui-size-fluid">
+                            <div className="flex items-center gap-3 py-2 text-[#12172d]">
                                 <Icon icon="user-shield"/>
-                                <div className="ui-element ui-size">
+                                <div className="min-w-0 break-words">
                                     {this.state.createdBy.firstname+' '+this.state.createdBy.lastname}
                                 </div>
                             </div>
                         }
                     </div>
-                    <div className="ui-container ui-size-fluid branches">
-                        <div className="ui-container ui-size-fluid head">
-                            <div className="ui-container ui-size-fluid text">
+                    <div className="branches flex flex-col gap-2 rounded-2xl border border-[#e7e8ee] bg-white/80 p-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <div className="w-full font-bold text-[#12172d]">
                                 Filiale(s) assignée(s)
                             </div>
                         {
@@ -199,10 +199,10 @@ export default class UserInfo extends AlertableComponent{
                                     backgroundColor : (percent < 25 ? '#ffe8e8': percent < 50 ? '#fff5cf' : percent < 75? '#ebffe3' : '#d9e7ff')
                                 }
                                 return (
-                                    <div className="ui-container ui-size-fluid access-group ui-vertical-center">
-                                        <label>{name}</label>
+                                    <div key={name} className="relative flex items-center overflow-hidden rounded-lg bg-[#eeeef0] px-3 py-2 text-sm">
+                                        <label className="relative z-10">{name}</label>
                                         <div
-                                            className="ui-element progress-line ui-absolute ui-left-close"
+                                            className="absolute inset-y-0 left-0"
                                             style={style}
                                         />
                                     </div>

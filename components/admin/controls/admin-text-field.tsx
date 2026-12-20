@@ -31,7 +31,7 @@ export function AdminTextField(props: AdminTextFieldProps) {
     <TextField isDisabled={disabled} className={`flex w-full flex-col gap-1 ${className}`}
       aria-label={label ? undefined : inputProps.placeholder}>
       {label && <Label>{label}</Label>}
-      <InputGroup className="min-h-10 w-full rounded-xl border border-[#d9dbe4] bg-white shadow-none">
+      <InputGroup className="min-h-9 w-full rounded-xl border border-[#d9dbe4] bg-white shadow-none">
         {startIcon && <InputGroup.Prefix>{startIcon}</InputGroup.Prefix>}
         <Control className="w-full" rows={multiline ? rows : undefined} {...inputProps} />
         {endIcon && <InputGroup.Suffix>{endIcon}</InputGroup.Suffix>}

@@ -20,7 +20,7 @@ export function AdminSelect({ list = {}, label, value, placeholder, className = 
       aria-label={label ? undefined : placeholder ?? 'Sélection'}
       onChange={(key) => onChange?.({ target: { value: String(key) } })}>
       {label && <Label>{label}</Label>}
-      <Select.Trigger className="min-h-10! rounded-xl!">
+      <Select.Trigger className="min-h-9! rounded-xl! border! border-[#d9dbe4]! bg-white! shadow-none!">
         <Select.Value />
         <Select.Indicator />
       </Select.Trigger>

@@ -30,7 +30,7 @@ export function AdminButton(props: AdminButtonProps) {
       variant={VARIANTS[variant]}
       isDisabled={disabled}
       onClick={onClick}
-      className={`min-h-10! rounded-xl! px-4! text-sm font-semibold ${tone} ${className}`}
+      className={`h-9! min-h-9! rounded-xl! px-3.5! text-sm font-semibold ${tone} ${className}`}
     >
       {startIcon}
       {children}

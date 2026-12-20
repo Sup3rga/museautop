@@ -14,8 +14,8 @@ import {AdminDialog, type AdminDialogProps} from "../../../components/admin/cont
 import {AdminMenu} from "../../../components/admin/controls/admin-menu";
 
 const montserrat = Montserrat({subsets: ['latin']});
-// Management is untyped JavaScript.
-const management = Management as any;
+// Management is untyped JavaScript; read it lazily because of a circular import.
+const getManagement = () => Management as any;
 
 type MainState = {route: string; back: boolean; branch: number; isLogoutOpen: boolean; isLogoutForced: boolean};
 
@@ -29,17 +29,17 @@ export default class Main extends React.Component<{children?: React.ReactNode}, 
     constructor(props: {children?: React.ReactNode}) {
         super(props);
         Main.retryConnection();
-        this.routes = management.getRoutes();
+        this.routes = getManagement().getRoutes();
         this.branches = Main.getBranchOptions();
-        const firstBranch = Number(Object.keys(management.data.branches)[0]);
+        const firstBranch = Number(Object.keys(getManagement().data.branches)[0]);
         Main.branch = firstBranch;
         this.state = {route: Url.get(), back: false, branch: firstBranch, isLogoutOpen: false, isLogoutForced: false};
     }
 
     static getBranchOptions(){
-        const source: any = Filter.toOptions(management.data.branchesData, 'id', 'name');
+        const source: any = Filter.toOptions(getManagement().data.branchesData, 'id', 'name');
         const branches: Record<string, any> = {};
-        for(const id in management.data.branches){
+        for(const id in getManagement().data.branches){
             branches[id] = source[id];
         }
         return branches;
@@ -62,7 +62,7 @@ export default class Main extends React.Component<{children?: React.ReactNode}, 
 
     componentDidMount() {
         window.addEventListener("popstate", () => Events.emit("nav"));
-        if(!management.data.token){
+        if(!getManagement().data.token){
             this.openLogout(true);
             return;
         }
@@ -76,7 +76,7 @@ export default class Main extends React.Component<{children?: React.ReactNode}, 
         Events.on('set-prev', (back: boolean) => this.setState({back}), context);
         Events.on('personal-data-updated', () => this.forceUpdate(), context);
         Events.on("logout-requirement", async () => {
-            management.data.token = null;
+            getManagement().data.token = null;
             await Management.commit();
             this.openLogout(true);
         }, context);
@@ -88,7 +88,7 @@ export default class Main extends React.Component<{children?: React.ReactNode}, 
 
     confirmLogout(){
         this.setState({isLogoutOpen: false});
-        management.storage.setItem('agent', null).then(() => {
+        getManagement().storage.setItem('agent', null).then(() => {
             Events.emit('reset-view');
             Route.pushState(Ressources.setupRef('/'));
             Main.socket?.close();
@@ -107,7 +107,7 @@ export default class Main extends React.Component<{children?: React.ReactNode}, 
             title: Management.getProjectName(),
             canGoBack: this.state.back,
             onBack: () => Route.back(),
-            user: management.data,
+            user: getManagement().data,
             branches: this.branches,
             branch: this.state.branch,
             onBranchChange: (branch: number) => this.changeBranch(branch),

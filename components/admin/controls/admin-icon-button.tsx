@@ -21,7 +21,7 @@ export function AdminIconButton({ children, label, disabled, onClick, className 
       isDisabled={disabled}
       onClick={onClick}
       style={style}
-      className={`size-10! min-h-10! rounded-full! ${className}`}
+      className={`size-9! min-h-9! rounded-full! ${className}`}
     >
       {children}
     </Button>

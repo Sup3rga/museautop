@@ -8,7 +8,7 @@ export type FabAction = { label: string; icon: ReactNode; onClick: () => void };
 
 type AdminFabProps = { label: string; actions?: FabAction[]; onClick?: () => void };
 
-const fabClass = 'size-14! min-h-14! rounded-2xl! bg-[#12172d]! text-white! shadow-lg';
+const fabClass = 'size-12! min-h-12! rounded-2xl! bg-[#12172d]! text-white! shadow-lg';
 
 export function AdminFab({ label, actions, onClick }: AdminFabProps) {
   const [open, setOpen] = useState(false);

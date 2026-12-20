@@ -175,7 +175,7 @@ export default class Settings extends AlertableComponent{
         ];
         return (
             <>
-                <br/><br/>
+                
                 <li>
                     <span className="text-xs text-[#5b6075]">Visibilités des statistiques des publications</span>
                 </li>
@@ -299,9 +299,9 @@ export default class Settings extends AlertableComponent{
     billboardSettings(){
         return (
             <>
-                <br/><br/>
-                <li className="ui-container ui-size-fluid group ui-horizontal-left">
-                    <span className="ui-size-fluid text-xs text-[#5b6075]">Sponsorisation des articles</span>
+                
+                <li className="group flex w-full px-4 pt-6 pb-2">
+                    <span className="w-full text-sm font-bold text-[#12172d]">Sponsorisation des articles</span>
                 </li>
                 <ul className="w-full">
                     {
@@ -320,9 +320,9 @@ export default class Settings extends AlertableComponent{
                 >
                     Voir la liste des articles
                 </AdminButton>
-                <br/><br/>
-                <li className="ui-container ui-size-fluid group ui-horizontal-left">
-                    <span className="ui-size-fluid text-xs text-[#5b6075]">Sponsorisation des punchlines</span>
+                
+                <li className="group flex w-full px-4 pt-6 pb-2">
+                    <span className="w-full text-sm font-bold text-[#12172d]">Sponsorisation des punchlines</span>
                 </li>
                 <ul className="w-full">
                     {
@@ -373,9 +373,9 @@ export default class Settings extends AlertableComponent{
         ];
         return (
             <>
-                <br/><br/>
-                <li className="ui-container ui-size-fluid group ui-horizontal-left">
-                    <span className="ui-size-fluid text-xs text-[#5b6075]">Configuration par défaut des punchlines</span>
+                
+                <li className="group flex w-full px-4 pt-6 pb-2">
+                    <span className="w-full text-sm font-bold text-[#12172d]">Configuration par défaut des punchlines</span>
                 </li>
                 {
                     !this.isDisplayable(texts[0]) ? null :
@@ -490,9 +490,9 @@ export default class Settings extends AlertableComponent{
     branchSettings(){
         return (
             <>
-                <br/><br/>
-                <li className="ui-container ui-size-fluid group ui-horizontal-left">
-                    <span className="ui-size-fluid text-xs text-[#5b6075]">Les filiales</span>
+                
+                <li className="group flex w-full px-4 pt-6 pb-2">
+                    <span className="w-full text-sm font-bold text-[#12172d]">Les filiales</span>
                 </li>
                 {
                     !this.state.branches.length ?
@@ -540,7 +540,7 @@ export default class Settings extends AlertableComponent{
                         )
                     })
                 }
-                <br/><br/>
+                
                 <AdminButton
                     className="mui-button"
                     startIcon={<Icon icon="plus"/>}
@@ -696,29 +696,26 @@ export default class Settings extends AlertableComponent{
     render() {
         if(this.block = this.blockRender()) return this.block;
         return (
-            <div className="ui-container ui-fluid settings ui-horizontal-center">
-                <div className="ui-container ui-unwrap ui-fluid-height ui-column ui-size-fluid ui-sm-size-10 ui-md-size-8 ui-horizontal-left">
-                    <div className="ui-container ui-size-fluid header h-auto!">
-                        <div className="ui-container ui-size-fluid ui-unwrap">
-                            <h1 className="ui-element ui-size-8 ellipsis-text">Gestion du site web </h1>
-                            <div className="ui-container ui-size-4">
-                                <AdminButton
-                                    className="mui-button"
-                                    startIcon={<Icon icon="save"/>}
-                                    onClick={()=>this.commit()}
-                                >
-                                    Enregistrer
-                                </AdminButton>
-                            </div>
+            <div className="settings h-full w-full p-3 md:p-4">
+                <div className="mx-auto flex h-full w-full max-w-3xl flex-col gap-3">
+                    <div className="flex flex-col gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h1 className="min-w-0 truncate text-xl font-bold text-[#12172d]">Gestion du site web</h1>
+                            <AdminButton
+                                startIcon={<Icon icon="save"/>}
+                                onClick={()=>this.commit()}
+                            >
+                                Enregistrer
+                            </AdminButton>
                         </div>
                         <Field
                             placeholder="rechercher une configuration"
-                            className="ui-size-8 ui-sm-size-7 ui-md-size-6 search-zone"
+                            className="search-zone w-full sm:w-96"
                             value={this.state.filter}
                             onChange={(e)=>this.changeValue('filter', e.target.value)}
                         />
                     </div>
-                    <div className="ui-container ui-size-fluid ui-scroll-y">
+                    <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-[#e7e8ee] bg-white/80 pb-4">
                         <ul className="ui-size-fluid">
                             {!Management.isGranted(302) ? null :this.visibilitiesSettings()}
                             {!Management.isGranted(301) ? null : this.punchlineSettings()}

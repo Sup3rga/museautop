@@ -15,7 +15,7 @@ export function PanelHeader({ title, canGoBack, onBack, onOpenMenu, ...userMenu 
         type="button"
         onClick={onOpenMenu}
         aria-label="Ouvrir le menu"
-        className="flex size-10 min-h-10! shrink-0 cursor-pointer items-center justify-center rounded-xl! border-0 bg-white text-[#12172d] hover:bg-[#d3bcff]/40 md:hidden"
+        className="flex size-9 min-h-9! shrink-0 cursor-pointer items-center justify-center rounded-xl! border-0 bg-white text-[#12172d] hover:bg-[#d3bcff]/40 md:hidden"
       >
         <Menu className="size-5" aria-hidden />
       </button>
@@ -24,7 +24,7 @@ export function PanelHeader({ title, canGoBack, onBack, onOpenMenu, ...userMenu 
           type="button"
           onClick={onBack}
           aria-label="Retour"
-          className="flex size-10 min-h-10! shrink-0 cursor-pointer items-center justify-center rounded-xl! border-0 bg-white text-[#12172d] hover:bg-[#d3bcff]/40"
+          className="flex size-9 min-h-9! shrink-0 cursor-pointer items-center justify-center rounded-xl! border-0 bg-white text-[#12172d] hover:bg-[#d3bcff]/40"
         >
           <ArrowLeft className="size-5" aria-hidden />
         </button>

@@ -19,6 +19,7 @@ import Integration from "../pages/view/Integration";
 import UserInfo from "../pages/view/UserInfo";
 import Settings from "../pages/view/Settings";
 import axios from  "axios";
+import {SIGNED_OUT_MESSAGE} from "../../../components/admin/reload-view";
 
 export default class Management{
     static apis = process.env.NEXT_PUBLIC_SERVER_URL ?? "";
@@ -334,7 +335,7 @@ export default class Management{
                 break;
             case ResponseCode.LOGOUT:
                 Events.emit("logout-requirement");
-                return "Vous allez être déconnecté(e)";
+                return SIGNED_OUT_MESSAGE;
             case ResponseCode.BRANCH_ERROR:
                 return "Un problème de filiale se pose lors de l'opération";
             case ResponseCode.AUTHENTICATION_ERROR:

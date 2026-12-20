@@ -5,7 +5,7 @@ import {AdminButton} from "../../../../components/admin/controls/admin-button";
 import {AdminToast} from "../../../../components/admin/controls/admin-toast";
 import UploaderInfo from "../widget/UploaderInfo";
 import Events from "../../utils/Events";
-import {Icon} from "../../components/Header";
+import {ReloadView} from "../../../../components/admin/reload-view";
 import BlankLoader from "../widget/BlankLoader";
 
 export default class AlertableComponent extends React.Component{
@@ -87,31 +87,16 @@ export default class AlertableComponent extends React.Component{
         }
     }
 
-    getReloadableView(message = "Oupps !", reloadable=true, icon = "plug"){
-        return (
-            <div className="ui-container ui-fluid ui-all-center reload-view">
-                <div className="ui-container ui-size-fluid ui-sm-size-8 ui-md-size-6 ui-horizontal-center">
-                    <Icon icon={icon}/>
-                    <div className="ui-container ui-size-fluid ui-horizontal-justify message">
-                        {message}
-                    </div>
-                    {
-                        !reloadable ? null :
-                        <AdminButton
-                            startIcon={<Icon icon="sync"/>}
-                            onClick={()=>{
-                                this.state.reloadable = null;
-                                this.reload();
-                            }}
-                        >Recharger</AdminButton>
-                    }
-                </div>
-            </div>
-        )
+    getReloadableView(message = "Oupps !", reloadable=true){
+        const retry = () => {
+            this.state.reloadable = null;
+            this.reload();
+        };
+        return <ReloadView message={message} onRetry={reloadable ? retry : undefined}/>;
     }
 
-    setReloadable(message, reloadable=true, icon = "plug"){
-        this.changeValue('reloadable', this.getReloadableView(message,reloadable,icon))
+    setReloadable(message, reloadable=true){
+        this.changeValue('reloadable', this.getReloadableView(message,reloadable))
     }
 
     toggleUploadInfo(data){

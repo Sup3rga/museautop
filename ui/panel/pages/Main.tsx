@@ -9,7 +9,7 @@ import Route from "../utils/Route";
 import Filter from "../utils/Filter";
 import {canView, getNavItems, type PanelRoutes} from "./panel-access";
 import {PanelShell} from "../../../components/admin/panel-shell";
-import {AdminButton} from "../../../components/admin/controls/admin-button";
+import {LogoutDialog} from "../../../components/admin/logout-dialog";
 import {AdminDialog, type AdminDialogProps} from "../../../components/admin/controls/admin-dialog";
 import {AdminMenu} from "../../../components/admin/controls/admin-menu";
 
@@ -117,17 +117,6 @@ export default class Main extends React.Component<{children?: React.ReactNode}, 
         };
     }
 
-    renderLogoutButtons(){
-        return (
-            <>
-                {!this.state.isLogoutForced && (
-                    <AdminButton onClick={() => this.setState({isLogoutOpen: false})}>Annuler</AdminButton>
-                )}
-                <AdminButton onClick={() => this.confirmLogout()}>Oui</AdminButton>
-            </>
-        );
-    }
-
     render() {
         return (
             <>
@@ -137,8 +126,8 @@ export default class Main extends React.Component<{children?: React.ReactNode}, 
                         ? this.props.children
                         : <p role="alert" className="p-4 text-center">Vous n'avez pas accès à cette page.</p>}
                 </PanelShell>
-                <Main.DialogBox title="Déconnexion" open={this.state.isLogoutOpen}
-                    content="Vous allez vous déconnecter !" buttons={this.renderLogoutButtons()}/>
+                <LogoutDialog open={this.state.isLogoutOpen} isForced={this.state.isLogoutForced}
+                    onCancel={() => this.setState({isLogoutOpen: false})} onConfirm={() => this.confirmLogout()}/>
             </>
         );
     }

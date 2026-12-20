@@ -21,13 +21,6 @@ export default function ArticlesPage({totalArticles, themes, categories, article
             <header className="archive-masthead">
                 <h1 className="archive-title">Tous les articles</h1>
                 <p className="archive-count">{totalArticles} articles publiés, mis à jour en continu.</p>
-                {themes.length > 0 && (
-                    <ul className="archive-themes" aria-label="Thèmes">
-                        {themes.map((theme) => (
-                            <li key={theme}>{theme}</li>
-                        ))}
-                    </ul>
-                )}
             </header>
 
             <div className="filter-bar hidden!">
@@ -39,18 +32,30 @@ export default function ArticlesPage({totalArticles, themes, categories, article
                 }
             </div>
 
-            <div className="archive-grid">
-                {articles.length === 0 && (
-                    <p className="archive-empty">Aucun article pour le moment. Revenez bientôt.</p>
+            <div className={themes.length > 0 ? "archive-body archive-body-split" : "archive-body"}>
+                {themes.length > 0 && (
+                    <aside className="archive-themes" aria-labelledby="archive-themes-title">
+                        <h2 id="archive-themes-title">Thèmes</h2>
+                        <ul>
+                            {themes.map((theme) => (
+                                <li key={theme}>{theme}</li>
+                            ))}
+                        </ul>
+                    </aside>
                 )}
-                {articles.slice(0, visibleCount).map((article, index) => (
-                    <ArticleCard article={article} position={index + 1} key={article.id}/>
-                ))}
-                {hasMore && (
-                    <div ref={sentinelRef} className="archive-more">
-                        <button type="button" onClick={loadMore}>Voir plus d&apos;articles</button>
-                    </div>
-                )}
+                <div className="archive-grid">
+                    {articles.length === 0 && (
+                        <p className="archive-empty">Aucun article pour le moment. Revenez bientôt.</p>
+                    )}
+                    {articles.slice(0, visibleCount).map((article, index) => (
+                        <ArticleCard article={article} position={index + 1} key={article.id}/>
+                    ))}
+                    {hasMore && (
+                        <div ref={sentinelRef} className="archive-more">
+                            <button type="button" onClick={loadMore}>Voir plus d&apos;articles</button>
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
 

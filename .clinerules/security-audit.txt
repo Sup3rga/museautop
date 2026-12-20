@@ -1,0 +1,21 @@
+=== SECURITY AUDIT: Login Form ===
+
+1. BRUTE FORCE:
+   - Frontend shows error messages but no rate limiting or account lockout
+   - Rate limiting MUST be implemented at the backend (Management.connect API)
+
+2. SESSION FIXATION:
+   - Session management handled backend-side via Management.connect()
+   - "remember me" checkbox sets a flag but doesn't directly create fixation risks
+   - Ensure backend regenerates session on login (not just uses existing one)
+
+3. CSRF:
+   - No CSRF tokens visible in the frontend forms
+   - Forms submit to Management.connect endpoint without anti-CSRF headers
+   - Recommendation: Add CSRF tokens or use SameSite=Strict cookies
+
+ADDITIONAL CHECKS:
+- Password validation: email format regex + min 8 chars ✓
+- Error messages displayed to user ✓
+- Loading state visible ✓
+- "remember me" state managed ✓

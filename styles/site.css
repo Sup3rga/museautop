@@ -133,7 +133,7 @@ body {
     font-weight: 700;
     cursor: pointer;
 }
-.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-primary:hover { opacity: .85; }
 
 /* ─── Stories (home, archive) ──────────────────────────── */
 .story { display: block; }

@@ -180,9 +180,8 @@ button.primary-theme {
   border: 1px solid var(--theme-color);
 }
 /* line 88, ../../sass/web.scss */
-button.primary-theme:hover {
-  background-color: #12172d !important;
-  border: 1px solid #12172d;
+button.primary-theme:not(.ui-disabled):hover {
+  opacity: .85;
   cursor: pointer;
 }
 /* line 93, ../../sass/web.scss */

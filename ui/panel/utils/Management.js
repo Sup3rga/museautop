@@ -617,7 +617,7 @@ export default class Management{
         let source = Management.setPunchlinesStorage().data.punchlines[branch];
         if(id){
             for(let i in source.data){
-                if(source.data[i].id == id){
+                if(source.data[i].id == id || source.data[i].slug === id){
                     return source.data[i];
                 }
             }
@@ -635,7 +635,7 @@ export default class Management{
         if(id){
             source = Management.data.punchlines[branch];
             for(let i in source.data){
-                if(source.data[i].id == id){
+                if(source.data[i].id == id || source.data[i].slug === id){
                     return source.data[i];
                 }
             }

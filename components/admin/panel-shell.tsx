@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { MobileNavDrawer } from './mobile-nav-drawer';
 import { PanelHeader } from './panel-header';
 import { PanelSidebar, type PanelNavItem } from './panel-sidebar';
+import { useSidebarExpanded } from './use-sidebar-expanded';
 
 type PanelShellProps = {
   projectName: string;
@@ -14,7 +15,7 @@ type PanelShellProps = {
 };
 
 export function PanelShell({ projectName, items, topBar, fontClassName, children }: PanelShellProps) {
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, toggleExpanded] = useSidebarExpanded();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   return (
@@ -23,7 +24,7 @@ export function PanelShell({ projectName, items, topBar, fontClassName, children
         projectName={projectName}
         items={items}
         expanded={isExpanded}
-        onToggle={() => setIsExpanded((expanded) => !expanded)}
+        onToggle={toggleExpanded}
       />
       <MobileNavDrawer
         projectName={projectName}

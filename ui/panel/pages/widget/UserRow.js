@@ -1,6 +1,7 @@
 import Link from "../../components/Link";
 import Management from "../../utils/Management";
-import {Avatar, IconButton} from "@mui/material";
+import {AdminAvatar} from "../../../../components/admin/controls/admin-avatar";
+import {AdminIconButton} from "../../../../components/admin/controls/admin-icon-button";
 import {Icon} from "../../components/Header";
 import {useState} from "react";
 import Main from "../Main";
@@ -14,9 +15,9 @@ export default function UserRow(props){
             <Link href={link}
                   className={"ui-container ui-size-fluid ui-vertical-center ui-unwrap message-row "+(read ? '': 'unread')}
             >
-                <Avatar src={avatar} variant="rounded" className="avatar">
+                <AdminAvatar src={avatar} className="avatar">
                     {name[0].toUpperCase()}
-                </Avatar>
+                </AdminAvatar>
                 <div className="ui-container data ui-size-fluid">
                     <div className="ui-container ui-size-fluid line ui-unwrap ui-vertical-center">
                         <div className="ui-container ui-size-8 name">
@@ -34,18 +35,18 @@ export default function UserRow(props){
             {
                 !options.length ? null :
                     <>
-                        <IconButton
-                            sx={{position: 'absolute', right: '5px', top: '5px'}}
+                        <AdminIconButton
+                            label="Options"
+                            className="absolute right-[5px] top-[5px]"
                             onClick={(e)=>{
-                                setEl(e.target);
+                                setEl(e.currentTarget);
                             }}
                         >
                             <Icon icon="ellipsis-v"/>
-                        </IconButton>
+                        </AdminIconButton>
                         <Main.MenuList
                             el={el}
                             onClose={()=>setEl(null)}
-                            sx={{mt: '5px', ml: '-10px'}}
                             list={options}
                         />
                     </>

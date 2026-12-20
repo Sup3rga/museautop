@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
-import {IconButton, TextField} from "@mui/material";
+import {AdminIconButton} from "../../../../components/admin/controls/admin-icon-button";
+import {AdminTextField} from "../../../../components/admin/controls/admin-text-field";
 import {Icon} from "../../components/Header";
 import BlankLoader, {EmptyView} from "../widget/BlankLoader";
 import Management from "../../utils/Management";
@@ -167,15 +168,15 @@ export default class Inbox extends AlertableComponent{
                             <div className="ui-container ui-size-4 actions">
                                 {
                                     !Management.isGranted(201) ? null:
-                                    <IconButton onClick={()=>this.changeValue('openReplier', true)}>
+                                    <AdminIconButton label="Répondre" onClick={()=>this.changeValue('openReplier', true)}>
                                         <Icon icon="reply"/>
-                                    </IconButton>
+                                    </AdminIconButton>
                                 }
                                 {
                                     !Management.isGranted(202) ? null:
-                                    <IconButton onClick={()=>this.delete()}>
+                                    <AdminIconButton label="Supprimer" onClick={()=>this.delete()}>
                                         <Icon icon="trash"/>
-                                    </IconButton>
+                                    </AdminIconButton>
                                 }
                             </div>
                         }
@@ -225,27 +226,25 @@ export default class Inbox extends AlertableComponent{
                         <div className="ui-container ui-size-fluid header h-auto!">
                             <div className="ui-container ui-size-fluid ui-spaced flex!">
                                 <div className="ui-element ui-size-3 ui-md-size-2">
-                                    <IconButton onClick={()=>this.changeValue('openReplier', false)}>
+                                    <AdminIconButton label="Fermer" onClick={()=>this.changeValue('openReplier', false)}>
                                         <Icon icon="times"/>
-                                    </IconButton>
+                                    </AdminIconButton>
                                 </div>
                                 <div className="ui-element ui-size-3 ui-md-size-2 ui-horizontal-right">
-                                    <IconButton
+                                    <AdminIconButton label="Envoyer"
                                         onClick={()=>this.reply()}
                                         disabled={
                                             !Constraint.containsText(this.state.replySubject) ||
                                             !Constraint.containsText(this.state.replyText)
                                         }
-                                        sx={{
-                                            color: '#004'
-                                        }}
+                                        className="text-[#004]"
                                     >
                                         <SendHorizontal/>
-                                    </IconButton>
+                                    </AdminIconButton>
                                 </div>
                             </div>
                             <div className="ui-container ui-size-fluid">
-                                <TextField variant={"standard"}
+                                <AdminTextField
                                     placeholder={"Le sujet du message"}
                                     className="ui-size-fluid"
                                     value={this.state.replySubject}
@@ -256,10 +255,11 @@ export default class Inbox extends AlertableComponent{
                         <div className="ui-container ui-fluid editor">
                             <Editor
                                 data={this.state.replyText}
-                                onReady={ editor => {
-                                    editor.plugins.get('FileRepository').createUploadAdapter = (loader)=>{
-                                        return new UploadAdapter(loader,'mailimg', Management.server);
-                                    }
+                                onUpload={ async (file) => {
+                                    const loader = {file: Promise.resolve(file)};
+                                    const adapter = new UploadAdapter(loader,'mailimg', Management.server);
+                                    const uploaded = await adapter.upload();
+                                    return uploaded.default;
                                 } }
                                 onChange={ ( data ) => {
                                     this.changeValue('replyText', data);

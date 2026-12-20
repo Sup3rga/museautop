@@ -1,7 +1,8 @@
 "use client";
 import React from 'react';
 import Events from "../../utils/Events";
-import {Button, InputAdornment, TextField} from "@mui/material";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
+import {AdminTextField} from "../../../../components/admin/controls/admin-text-field";
 import {Icon} from "../../components/Header";
 import Writing from "./Writing";
 import AkaDatetime from "../../utils/AkaDatetime";
@@ -401,11 +402,6 @@ export default class StudioCreation extends AlertableComponent{
         // console.log("{RENDER>>>",this.block == this.blockRender());
         // if(this.block == this.blockRender()) return this.block;
         console.log('[State]>>>', this.state);
-        const adornment = (text = 'pixels')=>{
-            return {
-                endAdornment: <InputAdornment position="start">text</InputAdornment>,
-            }
-        };
         this.state.submit = Filter.contains(this.state, [
             'title','year','artist','punchline','image'
         ], [null,0,'']);
@@ -420,14 +416,14 @@ export default class StudioCreation extends AlertableComponent{
                         Punchline Studio
                     </label>
                     <div className="actions ui-element ui-size-6 ui-horizontal-right">
-                        <Button
+                        <AdminButton
                             variant="contained"
                             startIcon={<Icon icon="save"/>}
                             disabled={!this.state.submit || !this.state.ready}
                             onClick={()=>this.submit()}
                         >
                             Enregistrer
-                        </Button>
+                        </AdminButton>
                     </div>
                 </div>
                 <div className="ui-container ui-fluid ui-column ui-row-reverse ui-scroll-y">
@@ -446,24 +442,24 @@ export default class StudioCreation extends AlertableComponent{
                         }
                         <input className="ui-element ui-hide" type="file" ref={this.inputFile}/>
                         <div className="ui-container ui-size-fluid ui-unwrap actions ui-all-center">
-                            <Button
+                            <AdminButton
                                 variant="contained"
                                 startIcon={<Icon icon="image"/>}
                                 onClick={()=>{this.loadImage()}}
                             >
                                 L'image de fond
-                            </Button>
-                            <Button
+                            </AdminButton>
+                            <AdminButton
                                 startIcon={<Icon mode="ion" icon="ios-settings-strong"/>}
                                 onClick={()=>this.changeValue('showConfig', true)}
                             >
                                 Configuration
-                            </Button>
+                            </AdminButton>
                         </div>
                     </div>
                     <div className="ui-container ui-size-fluid ui-md-size-6 data block!">
                         <div className="ui-element ui-size-6 wrapper">
-                            <TextField
+                            <AdminTextField
                                 className="ui-size-fluid"
                                 label="Titre du morceau"
                                 value={this.state.title}
@@ -502,7 +498,7 @@ export default class StudioCreation extends AlertableComponent{
                             />
                         </div>
                         <div className="ui-element ui-size-fluid wrapper">
-                            <TextField
+                            <AdminTextField
                                 multiline={true}
                                 className="ui-size-fluid"
                                 label="Punchline"
@@ -512,7 +508,7 @@ export default class StudioCreation extends AlertableComponent{
                             />
                         </div>
                         <div className="ui-element ui-size-fluid wrapper">
-                            <TextField
+                            <AdminTextField
                                 multiline={true}
                                 className="ui-size-fluid"
                                 label="Paroles du morceau (facultatif)"
@@ -522,7 +518,7 @@ export default class StudioCreation extends AlertableComponent{
                             />
                         </div>
                         <div className="ui-element ui-size-fluid wrapper">
-                            <TextField
+                            <AdminTextField
                                 multiline={true}
                                 className="ui-size-fluid"
                                 label="Commentaire (facultatif)"
@@ -552,23 +548,21 @@ export default class StudioCreation extends AlertableComponent{
                     content={(
                         <div className="ui-element ui-size-12 studio-config">
                             <div className="ui-container ui-size-6 wrapper">
-                                <TextField
+                                <AdminTextField
                                     label="Largeur"
                                     className="ui-size-fluid"
-                                    size="small"
                                     value={this.state.card.width}
                                     onChange={(e)=>this.setCardConfig('width', e.target.value)}
-                                    InputProps={adornment()}
+                                    endIcon="px"
                                 />
                             </div>
                             <div className="ui-container ui-size-6 wrapper">
-                                <TextField
+                                <AdminTextField
                                     label="Hauteur"
                                     className="ui-size-fluid"
-                                    size="small"
                                     value={this.state.card.height}
                                     onChange={(e)=>this.setCardConfig('height', e.target.value)}
-                                    InputProps={adornment()}
+                                    endIcon="px"
                                 />
                             </div>
                             <div className="ui-container ui-size-6 wrapper">
@@ -577,8 +571,6 @@ export default class StudioCreation extends AlertableComponent{
                                     list={fontSizes}
                                     value={this.state.card.artistSize}
                                     className="ui-size-fluid"
-                                    size="small"
-                                    InputProps={adornment('pt')}
                                     onChange={(e)=>this.setCardConfig('artistSize', e.target.value)}
                                 />
                             </div>
@@ -587,8 +579,6 @@ export default class StudioCreation extends AlertableComponent{
                                     label="Taille du text punchline"
                                     list={fontSizes}
                                     className="ui-size-fluid"
-                                    size="small"
-                                    InputProps={adornment('pt')}
                                     value={this.state.card.textSize}
                                     onChange={(e)=>this.setCardConfig('textSize', e.target.value)}
                                 />
@@ -596,7 +586,7 @@ export default class StudioCreation extends AlertableComponent{
                         </div>
                     )}
                     buttons={(
-                        <Button onClick={()=>this.changeValue('showConfig', false)}>Ok</Button>
+                        <AdminButton onClick={()=>this.changeValue('showConfig', false)}>Ok</AdminButton>
                     )}
                 />
                 {this.renderDialog()}

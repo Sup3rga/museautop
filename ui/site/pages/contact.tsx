@@ -1,5 +1,5 @@
 "use client";
-import {CircularProgress} from "@mui/material";
+import {Spinner} from "@heroui/react";
 import {useCallback, useEffect, useState} from "react";
 import Ressources from "@/ui/utils/Ressources";
 import Filter from "@/ui/utils/Filter";
@@ -100,7 +100,7 @@ export default function ContactUs(){
                 </div>
                 <div className="contact-right flex-[2] relative">
                     <div className={`absolute ${sending || sent || error ? 'flex' : 'hidden'} justify-center flex-col gap-5 items-center top-0 bottom-0 left-0 right-0 backdrop-blur-xs`}>
-                        {sending ? <CircularProgress color={"warning"}/> :
+                        {sending ? <Spinner color="warning"/> :
                             sent ? <CheckCircle width={70} color={"green"} height={70}/> :
                                 error ? <MessageCircleWarning color={"darkred"} width={70} height={70}/> : null
                         }

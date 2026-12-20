@@ -6,7 +6,7 @@ import Footer from "@/ui/site/components/Footer";
 import Url from "@/ui/utils/Url";
 import {Icon} from "@/ui/site/components/Header";
 import parser from "html-react-parser";
-import {CircularProgress} from "@mui/material";
+import {Spinner} from "@heroui/react";
 
 export default class Reading extends React.Component{
 
@@ -158,7 +158,7 @@ export default class Reading extends React.Component{
                                 >
                                     {
                                         this.state.pending && this.state.like ?
-                                            <CircularProgress size="18px" sx={{color: 'white'}}/> :
+                                            <Spinner size="sm" color="current" className="text-white"/> :
                                             <Icon icon="thumbs-up"/>
                                     }
                                     J'ai apprécié !
@@ -173,7 +173,7 @@ export default class Reading extends React.Component{
                                 >
                                     {
                                         this.state.pending && !this.state.like ?
-                                            <CircularProgress size="18px" sx={{color: 'white'}}/> :
+                                            <Spinner size="sm" color="current" className="text-white"/> :
                                             <Icon icon="grin-wink"/>
                                     }
                                     J'espérais mieux

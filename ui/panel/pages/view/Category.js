@@ -1,6 +1,8 @@
 "use client";
 import React from 'react';
-import {Button, Chip, CircularProgress, Grid, IconButton, Stack, TextField, Typography} from "@mui/material";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
+import {AdminChip} from "../../../../components/admin/controls/admin-chip";
+import {AdminTextField} from "../../../../components/admin/controls/admin-text-field";
 import {Icon} from "../../components/Header";
 import Main from "../Main";
 import AlertableComponent from "./AlertableComponent";
@@ -183,11 +185,10 @@ export default class Category extends AlertableComponent{
         return (
             <div className="ui-container ui-size-fluid ui-fluid-height ui-column category-editor">
                 <div className="ui-container ui-size-fluid ui-vertical-center">
-                    <Grid container alignItems="center" spacing={2} sx={{width: '100%'}}>
-                        <Grid item>
-                            <TextField
+                    <div className="flex w-full flex-wrap items-center gap-4">
+                        <div>
+                            <AdminTextField
                                 label="Catégorie"
-                                size="small"
                                 value={this.state.name}
                                 onChange={(e)=> {
                                     this.setState(state => {
@@ -195,11 +196,11 @@ export default class Category extends AlertableComponent{
                                     });
                                 }}
                             />
-                        </Grid>
-                        <Grid item>
+                        </div>
+                        <div>
                             {
                                 this.state.editMode ?
-                                    <Button
+                                    <AdminButton
                                         endIcon={<Icon icon="times"/>}
                                         variant="outlined"
                                         color="error"
@@ -214,9 +215,9 @@ export default class Category extends AlertableComponent{
                                         }}
                                     >
                                         Annuler
-                                    </Button>
+                                    </AdminButton>
                                     :
-                                    <Button
+                                    <AdminButton
                                         endIcon={<Icon icon="plus"/>}
                                         variant="contained"
                                         onClick={()=>{
@@ -228,20 +229,20 @@ export default class Category extends AlertableComponent{
                                         }}
                                     >
                                         Ajouter
-                                    </Button>
+                                    </AdminButton>
                             }
-                        </Grid>
-                        <Grid item>
-                            <Button
+                        </div>
+                        <div>
+                            <AdminButton
                                 endIcon={<Icon icon="save"/>}
                                 variant="contained"
                                 disabled={this.submitable.save.length || this.state.deletableCount || this.state.editMode ? false : true}
                                 onClick={()=>this.submit()}
                             >
                                 Enregistrer les changements
-                            </Button>
-                        </Grid>
-                    </Grid>
+                            </AdminButton>
+                        </div>
+                    </div>
                 </div>
                 {
                     !this.state.deletableCount ? null :
@@ -249,29 +250,29 @@ export default class Category extends AlertableComponent{
                         <>
                             <div className="ui-container ui-size-fluid head">À supprimer</div>
                             <div className="ui-container ui-size-fluid ui-scroll-y category-list">
-                                <Grid container spacing={2}  sx={{width: '100%'}} >
+                                <div className="flex w-full flex-wrap items-center gap-4">
                                     {
                                         this.submitable.delete.map((data,index)=>{
                                             return(
-                                                <Grid item key={index}>
-                                                    <Chip
+                                                <div key={index}>
+                                                    <AdminChip
                                                         color="warning"
                                                         key={index}
                                                         label={data.name}
                                                         onDelete={()=>this.removeCategory(data, true)}
                                                     />
-                                                </Grid>
+                                                </div>
                                             )
                                         })
                                     }
-                                </Grid>
+                                </div>
                             </div>
                         </>
                     )
                 }
                 <div className="ui-container ui-size-fluid head">Toutes les catégories</div>
                 <div className="ui-container ui-size-fluid ui-scroll-y category-list">
-                    <Grid container spacing={2}  sx={{width: '100%'}} >
+                    <div className="flex w-full flex-wrap items-center gap-4">
                         {
                             !this.state.list.length ?
                                 <EmptyView
@@ -281,8 +282,8 @@ export default class Category extends AlertableComponent{
                             :
                             this.state.list.map((data,index)=>{
                                 return(
-                                    <Grid item key={index}>
-                                        <Chip
+                                    <div key={index}>
+                                        <AdminChip
                                             variant={'id' in data ? 'filled' : 'outlined'}
                                             color={'id' in data ? 'default' : 'success'}
                                             key={index}
@@ -298,11 +299,11 @@ export default class Category extends AlertableComponent{
                                                 })
                                             }}
                                         />
-                                    </Grid>
+                                    </div>
                                 )
                             })
                         }
-                    </Grid>
+                    </div>
                 </div>
                 {super.renderDialog()}
             </div>

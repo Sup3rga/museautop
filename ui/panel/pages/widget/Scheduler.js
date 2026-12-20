@@ -1,5 +1,6 @@
 import React from 'react';
-import {Grid, Switch, TextField} from "@mui/material";
+import {AdminTextField} from "../../../../components/admin/controls/admin-text-field";
+import {AdminSwitch} from "../../../../components/admin/controls/admin-toggles";
 
 export default class Scheduler extends React.Component{
     constructor(props) {
@@ -31,9 +32,9 @@ export default class Scheduler extends React.Component{
         return (
             <>
                 <div className="ui-container ui-size-fluid ui-vertical-center">
-                    <Switch checked={this.state.auto}
-                            onChange={(e)=>{
-                                this.updateData('auto', e.target.checked);
+                    <AdminSwitch checked={this.state.auto}
+                            onChange={(checked)=>{
+                                this.updateData('auto', checked);
                             }}
                     />
                     <label>{this.text[this.state.auto ? 'auto' : 'manual']}</label>
@@ -41,7 +42,7 @@ export default class Scheduler extends React.Component{
                 {
                     this.state.auto ? null :
                         <div className={"flex gap-1"}>
-                            <TextField
+                            <AdminTextField
                                 className="ui-container ui-size-fluid"
                                 type="date"
                                 value={this.state.date}
@@ -49,7 +50,7 @@ export default class Scheduler extends React.Component{
                                     this.updateData('date', e.target.value);
                                 }}
                             />
-                            <TextField
+                            <AdminTextField
                                 className="ui-container ui-size-fluid"
                                 type="time"
                                 value={this.state.time}

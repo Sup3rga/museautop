@@ -6,7 +6,7 @@ import Footer from "@/ui/site/components/Footer";
 import Filter from "@/ui/utils/Filter";
 import Ressources from "@/ui/utils/Ressources";
 import Constraint from "@/ui/utils/Constraint";
-import {CircularProgress} from "@mui/material";
+import {Spinner} from "@heroui/react";
 import {Icon} from "@/ui/site/components/Header";
 
 export default class Contact extends React.Component{
@@ -95,7 +95,7 @@ export default class Contact extends React.Component{
                         {
                             this.state.requesting ?
                             <div className="ui-container ui-fluid ui-all-center loading">
-                                <CircularProgress/>
+                                <Spinner/>
                                 <div className="ui-container ui-size-fluid text">
                                     Votre message est entrain de nous parvenir...
                                 </div>

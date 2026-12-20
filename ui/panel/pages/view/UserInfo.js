@@ -4,7 +4,10 @@ import BlankLoader from "../widget/BlankLoader";
 import Url from "../../utils/Url";
 import Management from "../../utils/Management";
 import Filter from "../../utils/Filter";
-import {Avatar, Box, Button, Chip, CircularProgress, IconButton, LinearProgress} from "@mui/material";
+import {AdminAvatar} from "../../../../components/admin/controls/admin-avatar";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
+import {AdminChip} from "../../../../components/admin/controls/admin-chip";
+import {AdminProgress} from "../../../../components/admin/controls/admin-progress";
 import {Icon} from "../../components/Header";
 import {createRef} from "react";
 import Events from "../../utils/Events";
@@ -99,18 +102,14 @@ export default class UserInfo extends AlertableComponent{
                 <div className="ui-element ui-size-fluid ui-md-size-6 ui-horizontal-left">
                     <div className="ui-container ui-size-fluid id-box ui-horizontal-center">
                         <div className="ui-element">
-                            <Avatar className="avatar" src={this.state.avatar}>
+                            <AdminAvatar className="avatar" src={this.state.avatar} overlay={
+                                !this.state.avatarUploading ? null :
+                                <div className="ui-container ui-absolute  mask ui-fluid ui-all-center">
+                                    <AdminProgress value={this.state.uploadProgress}/>
+                                </div>
+                            }>
                                 {this.state.firstname[0].toUpperCase()}
-                                {
-                                    !this.state.avatarUploading ? null:
-                                    <div className="ui-container ui-absolute  mask ui-fluid ui-all-center">
-                                        <CircularProgress
-                                            variant={this.state.uploadProgress > 0 ? 'determinate' : 'indeterminate'}
-                                            value={this.state.uploadProgress}
-                                        />
-                                    </div>
-                                }
-                            </Avatar>
+                            </AdminAvatar>
                             {
                                 !this.state.self ? null :
                                 <>
@@ -120,13 +119,13 @@ export default class UserInfo extends AlertableComponent{
                                         ref={this.input}
                                         onChange={(e)=>this.upload(e.target.files[0])}
                                     />
-                                    <Button
+                                    <AdminButton
                                         variant="contained"
                                         className="pick-photo"
                                         onClick={()=>this.input.current.click()}
                                     >
                                         <Icon icon="camera"/>
-                                    </Button>
+                                    </AdminButton>
                                 </>
                             }
                         </div>
@@ -138,13 +137,13 @@ export default class UserInfo extends AlertableComponent{
                             Membre depuis {Management.getDateString(this.state.createdAt, false)}
                         </div>
                         <div className="ui-container ui-size-fluid ui-horizontal-center">
-                            <Button
+                            <AdminButton
                                 startIcon={ <Icon icon="pen"/>}
                                 className="mui-button"
                                 onClick={()=>Route.pushState(Ressources.setupRef("/communauty/integration/"+this.state.id))}
                             >
                                Modifier les informations
-                            </Button>
+                            </AdminButton>
                         </div>
                     </div>
                     <div className="ui-container ui-size-fluid infos">
@@ -183,7 +182,7 @@ export default class UserInfo extends AlertableComponent{
                             </div>
                         {
                             Object.keys(this.state.level).map((branch)=>{
-                                return <Chip
+                                return <AdminChip
                                     label={this.state.branchesData[branch]}
                                     variant={branch == this.state.currentBranch ? 'filled' : 'outlined'}
                                     key={this.state.branchesData[branch]}

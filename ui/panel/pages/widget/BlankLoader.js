@@ -1,4 +1,4 @@
-import {CircularProgress} from "@mui/material";
+import {Spinner} from "@heroui/react";
 
 export function EmptyView(props){
     const {icon = null, text = ""} = props;
@@ -21,7 +21,7 @@ export function EmptyView(props){
 export default function BlankLoader(){
     return (
         <div className="ui-container ui-size-fluid ui-fluid-height ui-all-center">
-            <CircularProgress/>
+            <Spinner size="lg"/>
         </div>
     )
 }

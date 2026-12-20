@@ -4,7 +4,7 @@ import {Icon} from "../../components/Header";
 import Route from "../../utils/Route";
 import Link from "../../components/Link";
 import Writing from "./Writing";
-import {SpeedDial, SpeedDialAction, SpeedDialIcon} from "@mui/material";
+import {AdminFab} from "../../../../components/admin/controls/admin-fab";
 import Management from "../../utils/Management";
 import Filter from "../../utils/Filter";
 import AlertableComponent from "./AlertableComponent";
@@ -92,7 +92,6 @@ export default class Studio extends AlertableComponent{
                             label = "Catégorie"
                             value = {this.state.category}
                             onChange={(e)=>this.changeValue('category', e.target.value)}
-                            size="small"
                             list = {this.state.categories}
                         />
                     </div>
@@ -100,7 +99,6 @@ export default class Studio extends AlertableComponent{
                         <Writing.RenderSelect
                             className="ui-element ui-size-fluid field"
                             label = "Artiste"
-                            size="small"
                             value = {this.state.artist}
                             onChange={(e)=>this.changeValue('artist', e.target.value)}
                             list = {this.state.artists}
@@ -110,7 +108,6 @@ export default class Studio extends AlertableComponent{
                         <Writing.RenderSelect
                             className="ui-element ui-size-fluid field"
                             label = "Année"
-                            size="small"
                             value = {this.state.year}
                             onChange={(e)=>this.changeValue('year', e.target.value)}
                             list = {this.state.years}
@@ -141,24 +138,10 @@ export default class Studio extends AlertableComponent{
                         !nbr && this.state.punchlines.length ? empty("Aucune carte punchline trouvée !") : null
                     }
                 </div>
-                <SpeedDial sx={{ position: 'absolute', bottom: 70, right: 16 }}
-                           icon={<SpeedDialIcon/>}
-                           ariaLabel={"ok"}>
-                    <SpeedDialAction
-                        name="new"
-                        sx={{width: 50, height: 50}}
-                        icon={<Icon icon="pen" className={"text-3xl"}/>}
-                        title={"bien"}
-                        onClick={()=>Route.pushState('./studio/new')}
-                    />
-                    <SpeedDialAction
-                        title="Catégorie"
-                        name="category"
-                        sx={{width: 50, height: 50}}
-                        icon={<Icon icon="layer-group" className={"text-3xl"}/>}
-                        onClick={()=>Route.pushState('./studio/category')}
-                    />
-                </SpeedDial>
+                <AdminFab label="Créer" actions={[
+                    {label: "Nouvelle punchline", icon: <Icon icon="pen"/>, onClick: ()=>Route.pushState('./studio/new')},
+                    {label: "Catégorie", icon: <Icon icon="layer-group"/>, onClick: ()=>Route.pushState('./studio/category')}
+                ]}/>
             </div>
         )
     }

@@ -1,7 +1,7 @@
 import Main from "../Main";
 import Writing from "../view/Writing";
 import {Icon} from "../../components/Header";
-import {Box, Button} from "@mui/material";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
 import {useState} from "react";
 
 export default function AuthBox(props){
@@ -28,10 +28,7 @@ export default function AuthBox(props){
                 }
             }}
             content={
-                <Box sx={{
-                    width: '100%',
-                    padding: '.4em'
-                }}>
+                <div className="w-full p-[.4em]">
                     <div className={"flex flex-col gap-1.5 w-full"}>
                         <Writing.TextField
                             label={hint}
@@ -68,10 +65,10 @@ export default function AuthBox(props){
                             />
                         )}
                     </div>
-                </Box>
+                </div>
             }
             buttons={
-                <Button
+                <AdminButton
                     startIcon={!authenticate ? null : <Icon icon="lock"/>}
                     onClick={()=>{
                         if(!state.password.length){
@@ -81,8 +78,8 @@ export default function AuthBox(props){
                             onSubmit(state.password, state.confirmation);
                         }
                     }}
-                    sx={{textTransform: 'capitalize'}}
-                >{actionText}</Button>
+                    className="capitalize"
+                >{actionText}</AdminButton>
             }
         />
     )

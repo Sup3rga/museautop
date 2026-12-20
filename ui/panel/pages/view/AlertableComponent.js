@@ -1,6 +1,8 @@
 import React from 'react';
 import Main from "../Main";
-import {Button, CircularProgress, Grid, Snackbar, Typography} from "@mui/material";
+import {Spinner} from "@heroui/react";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
+import {AdminToast} from "../../../../components/admin/controls/admin-toast";
 import UploaderInfo from "../widget/UploaderInfo";
 import Events from "../../utils/Events";
 import {Icon} from "../../components/Header";
@@ -64,11 +66,11 @@ export default class AlertableComponent extends React.Component{
                 open: false,
                 manual: true,
                 actions: [
-                    <Button variant="text" onClick={()=>{
+                    <AdminButton onClick={()=>{
                         this.toggleDialog({
                             open: false
                         })
-                    }}>Ok</Button>
+                    }}>Ok</AdminButton>
                 ]
             },
             snack:{
@@ -95,13 +97,13 @@ export default class AlertableComponent extends React.Component{
                     </div>
                     {
                         !reloadable ? null :
-                        <Button
+                        <AdminButton
                             startIcon={<Icon icon="sync"/>}
                             onClick={()=>{
                                 this.state.reloadable = null;
                                 this.reload();
                             }}
-                        >Recharger</Button>
+                        >Recharger</AdminButton>
                     }
                 </div>
             </div>
@@ -167,14 +169,12 @@ export default class AlertableComponent extends React.Component{
         this.toggleDialog({
             manual: false,
             content: [
-                <Grid container alignItems="center">
-                    <CircularProgress/>
-                    <Typography sx={{
-                        padding: '.8em .4em'
-                    }}>
+                <div className="flex items-center">
+                    <Spinner size="lg"/>
+                    <p className="px-[.4em] py-[.8em]">
                         {text}
-                    </Typography>
-                </Grid>
+                    </p>
+                </div>
             ]
         });
     }
@@ -193,23 +193,10 @@ export default class AlertableComponent extends React.Component{
                     content = {this.state.dialog.content}
                     buttons = {!this.state.dialog.manual ? null : this.state.dialog.actions}
                 />
-                <Snackbar
-                    anchorOrigin={{
-                        vertical: 'bottom',
-                        horizontal: 'left'
-                    }}
+                <AdminToast
                     open={this.state.snack.open}
                     message={this.state.snack.content}
-                    onClose={()=>{
-                        this.toggleSnack({
-                            open: false
-                        })
-                    }}
-                    action={[
-                        <Button variant="text" onClick={()=>this.toggleSnack({open: false})}>
-                            Ok
-                        </Button>
-                    ]}
+                    onClose={()=>this.toggleSnack({open: false})}
                 />
                 <UploaderInfo
                     open={this.state.upload.open}

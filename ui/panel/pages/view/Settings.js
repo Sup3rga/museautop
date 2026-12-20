@@ -1,16 +1,11 @@
 "use client";
 import AlertableComponent from "./AlertableComponent";
 import Field from "../../components/Field";
-import {
-    Button, Checkbox,
-    CircularProgress,
-    Divider, FormControlLabel, IconButton,
-    List,
-    ListItem,
-    ListItemText,
-    Switch, TextField,
-    Typography
-} from "@mui/material";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
+import {AdminIconButton} from "../../../../components/admin/controls/admin-icon-button";
+import {AdminTextField} from "../../../../components/admin/controls/admin-text-field";
+import {AdminCheckbox, AdminSwitch} from '../../../../components/admin/controls/admin-toggles';
+import {Spinner} from '@heroui/react';
 import {Icon} from "../../components/Header";
 import Writing from "./Writing";
 import {createRef} from "react";
@@ -182,9 +177,7 @@ export default class Settings extends AlertableComponent{
             <>
                 <br/><br/>
                 <li>
-                    <Typography variant="caption">
-                        Visibilités des statistiques des publications
-                    </Typography>
+                    <span className="text-xs text-[#5b6075]">Visibilités des statistiques des publications</span>
                 </li>
                 {
                     list.map((data)=>{
@@ -200,17 +193,16 @@ export default class Settings extends AlertableComponent{
                         }
                         return (
                             <>
-                                <ListItem button disabled={disabled} onClick={()=>this.changeValue(data.state, !this.state[data.state])}>
-                                    <ListItemText>
+                                <li className={`flex w-full items-center gap-4 px-4 py-2 cursor-pointer ${disabled ? 'pointer-events-none opacity-50' : ''}`}
+                                    onClick={()=>this.changeValue(data.state, !this.state[data.state])}>
+                                    <div className="flex-1">
                                         {data.label}
-                                    </ListItemText>
+                                    </div>
                                     {
                                         data.numbered ?
-                                            <TextField
+                                            <AdminTextField
                                                 label={"nombre minimal"}
                                                 type="number"
-                                                min={20}
-                                                size="small"
                                                 onBlur={(e)=>{
                                                     this.changeValue(data.state,Constraint.passInt(e.target.value));
                                                 }}
@@ -218,13 +210,13 @@ export default class Settings extends AlertableComponent{
                                                 onChange={(e)=>this.changeValue(data.state, e.target.value)}
                                             />
                                         :
-                                            <Switch
+                                            <AdminSwitch
                                                 checked={disabled ? false : this.state[data.state]}
-                                                onChange={(e)=>this.changeValue(data.state, e.target.checked)}
+                                                onChange={(checked)=>this.changeValue(data.state, checked)}
                                             />
                                     }
-                                </ListItem>
-                                <Divider light/>
+                                </li>
+                                <hr className="w-full border-[#eeeef0]"/>
                             </>
                         )
                     })
@@ -267,10 +259,10 @@ export default class Settings extends AlertableComponent{
 
     listItem(target,data){
         return (
-            <ListItem>
-                <ListItemText>
+            <li className="flex w-full items-center gap-4 px-4 py-2">
+                <div className="flex-1">
                     {data.title}
-                </ListItemText>
+                </div>
                 <div className="ui-container ui-size-5">
                     {
                         !data.edit ?
@@ -278,29 +270,29 @@ export default class Settings extends AlertableComponent{
                                 :
                                 "Jusqu'à "+Management.getDateString(new AkaDatetime(data.sponsoredUntil).getDateTime(), false).toLowerCase()
                             :
-                            <TextField
-                                size="small"
+                            <AdminTextField
                                 type="date"
                                 value={data.sponsoredUntil}
                                 onChange={(e)=>this.commitSponsor(target, data.id, true, e.target.value)}
                             />
                     }
                 </div>
-                <IconButton onClick={()=>{
+                <AdminIconButton label={data.edit ? "Valider" : "Modifier"} onClick={()=>{
                     this.commitSponsor(target, data.id, data.edit);
                 }}>
                     <Icon icon={data.edit ? "check" : "pen"}/>
-                </IconButton>
-                <IconButton
-                    sx={{color: 'red'}}
+                </AdminIconButton>
+                <AdminIconButton
+                    label="Supprimer"
+                    className="!text-red-600"
                     disabled={data.edit}
                     onClick={()=>{
                         this.commitSponsor(target, data.id, data.edit, true);
                     }}
                 >
                     <Icon icon="trash"/>
-                </IconButton>
-            </ListItem>
+                </AdminIconButton>
+            </li>
         )
     }
 
@@ -309,11 +301,9 @@ export default class Settings extends AlertableComponent{
             <>
                 <br/><br/>
                 <li className="ui-container ui-size-fluid group ui-horizontal-left">
-                    <Typography className="ui-size-fluid" variant="caption">
-                        Sponsorisation des articles
-                    </Typography>
+                    <span className="ui-size-fluid text-xs text-[#5b6075]">Sponsorisation des articles</span>
                 </li>
-                <List>
+                <ul className="w-full">
                     {
                         !this.state.sponsoredArticles.length ?
                             <EmptyView text="Aucun article sponsorisé"/>
@@ -322,21 +312,19 @@ export default class Settings extends AlertableComponent{
                             return this.listItem('article',data);
                         })
                     }
-                </List>
-                <Button
+                </ul>
+                <AdminButton
                     className="mui-button"
                     startIcon={<Icon icon="list"/>}
                     onClick={()=>this.setPicker('article')}
                 >
                     Voir la liste des articles
-                </Button>
+                </AdminButton>
                 <br/><br/>
                 <li className="ui-container ui-size-fluid group ui-horizontal-left">
-                    <Typography className="ui-size-fluid" variant="caption">
-                        Sponsorisation des punchlines
-                    </Typography>
+                    <span className="ui-size-fluid text-xs text-[#5b6075]">Sponsorisation des punchlines</span>
                 </li>
-                <List>
+                <ul className="w-full">
                     {
                         !this.state.sponsoredPunchlines.length ?
                             <EmptyView text="Aucune punchline sponsorisée"/>
@@ -345,28 +333,28 @@ export default class Settings extends AlertableComponent{
                                 return this.listItem('punchline',data);
                             })
                     }
-                </List>
-                <Button
+                </ul>
+                <AdminButton
                     className="mui-button"
                     startIcon={<Icon icon="list"/>}
                     onClick={()=>this.setPicker('punchline')}
                 >
                     Voir la liste des punchlines
-                </Button>
+                </AdminButton>
                 <Main.DialogBox
                     open={this.state.pick}
                     title="Sélection"
                     content={this.renderPickList()}
                     buttons={[
-                        <Button
+                        <AdminButton
                             className="mui-button"
                             onClick={()=>this.setPicker(false, true)}
-                        >Annuler</Button>,
-                        <Button
+                        >Annuler</AdminButton>,
+                        <AdminButton
                             className="mui-button"
                             variant="contained"
                             onClick={()=>this.setPicker(false)}
-                        >Choisir</Button>
+                        >Choisir</AdminButton>
                     ]}
                 />
             </>
@@ -387,21 +375,18 @@ export default class Settings extends AlertableComponent{
             <>
                 <br/><br/>
                 <li className="ui-container ui-size-fluid group ui-horizontal-left">
-                    <Typography className="ui-size-fluid" variant="caption">
-                        Configuration par défaut des punchlines
-                    </Typography>
+                    <span className="ui-size-fluid text-xs text-[#5b6075]">Configuration par défaut des punchlines</span>
                 </li>
                 {
                     !this.isDisplayable(texts[0]) ? null :
-                    <ListItem divider>
-                        <ListItemText>
+                    <li className="flex w-full items-center gap-4 px-4 py-2 border-b border-[#eeeef0]">
+                        <div className="flex-1">
                             {texts[0]}
-                        </ListItemText>
+                        </div>
                         <div className="ui-container ui-size-5 ui-vertical-center">
                             <Writing.TextField
                                 label="largeur"
                                 className="ui-size-5"
-                                size="small"
                                 type="number"
                                 endIcon={"px"}
                                 value={this.state.cardWidth}
@@ -411,20 +396,19 @@ export default class Settings extends AlertableComponent{
                             <Writing.TextField
                                 label="largeur"
                                 className="ui-size-5"
-                                size="small"
                                 type="number"
                                 endIcon={"px"}
                                 value={this.state.cardHeight}
                                 onChange={(e)=>this.changeValue('cardHeight', e.target.value)}
                             />
                         </div>
-                    </ListItem>
+                    </li>
                 }
                 {
                     options.map((data)=>{
                         return !this.isDisplayable(data.label) ? null:
-                        <ListItem divider>
-                            <ListItemText>{data.label}</ListItemText>
+                        <li className="flex w-full items-center gap-4 px-4 py-2 border-b border-[#eeeef0]">
+                            <div className="flex-1">{data.label}</div>
                             <div
                                 className="ui-container color-intent"
                                 style={{backgroundColor: this.state[data.state]}}
@@ -440,7 +424,7 @@ export default class Settings extends AlertableComponent{
                                     onChange={(e)=>this.changeValue(data.state, e.target.value)}
                                 />
                             </div>
-                        </ListItem>
+                        </li>
                     })
                 }
             </>
@@ -508,9 +492,7 @@ export default class Settings extends AlertableComponent{
             <>
                 <br/><br/>
                 <li className="ui-container ui-size-fluid group ui-horizontal-left">
-                    <Typography className="ui-size-fluid" variant="caption">
-                        Les filiales
-                    </Typography>
+                    <span className="ui-size-fluid text-xs text-[#5b6075]">Les filiales</span>
                 </li>
                 {
                     !this.state.branches.length ?
@@ -518,15 +500,14 @@ export default class Settings extends AlertableComponent{
                     :
                     this.state.branches.map((data)=>{
                         return (
-                            <ListItem key={data.id} divider>
-                                <ListItemText sx={{
-                                    color: data.delete ? 'red' : 'black'
-                                }}>
+                            <li key={data.id} className="flex w-full items-center gap-4 px-4 py-2 border-b border-[#eeeef0]">
+                                <div className={`flex-1 ${data.delete ? 'text-red-600' : 'text-black'}`}>
                                     {data.name}
                                     <i>({data.domain})</i>
-                                </ListItemText>
+                                </div>
                                 <div className="ui-container ui-size-3">
-                                    <IconButton
+                                    <AdminIconButton
+                                        label="Modifier"
                                         disabled={Boolean(data.delete)}
                                         onClick={()=>{
                                             this.changeValue('branchCreator',{
@@ -538,9 +519,10 @@ export default class Settings extends AlertableComponent{
                                         }}
                                     >
                                         <Icon icon="pen"/>
-                                    </IconButton>
-                                    <IconButton
-                                        sx={{color: data.delete ? 'black' : 'red'}}
+                                    </AdminIconButton>
+                                    <AdminIconButton
+                                        label={data.delete ? "Restaurer" : "Supprimer"}
+                                        className={data.delete ? '!text-black' : '!text-red-600'}
                                         onClick={()=>{
                                             this.state.branchCreator = {
                                                 open: false,
@@ -552,20 +534,20 @@ export default class Settings extends AlertableComponent{
                                         }}
                                     >
                                         <Icon icon={!data.delete ? "trash" : "undo"}/>
-                                    </IconButton>
+                                    </AdminIconButton>
                                 </div>
-                            </ListItem>
+                            </li>
                         )
                     })
                 }
                 <br/><br/>
-                <Button
+                <AdminButton
                     className="mui-button"
                     startIcon={<Icon icon="plus"/>}
                     onClick={()=>this.changeBranchEditorData('open', true)}
                 >
                     Enregistrer une nouvelle filiale
-                </Button>
+                </AdminButton>
                 {/* ----- Branch creator ----- */}
                 <Main.DialogBox
                     open={this.state.branchCreator.open}
@@ -573,7 +555,7 @@ export default class Settings extends AlertableComponent{
                     content={
                         <>
                             <div className="ui-container ui-size-fluid wrapper">
-                                <TextField
+                                <AdminTextField
                                     label="Nom de domaine de la filiale"
                                     placeholder="Exemple : nomdomain.com"
                                     value={this.state.branchCreator.domain}
@@ -583,7 +565,7 @@ export default class Settings extends AlertableComponent{
                                 />
                             </div>
                             <div className="ui-container ui-size-fluid wrapper">
-                                <TextField
+                                <AdminTextField
                                     label="Nom de la filiale"
                                     value={this.state.branchCreator.name}
                                     onBlur={(e)=>this.changeBranchEditorData('name', Constraint.passBranchName(e.target.value))}
@@ -594,16 +576,16 @@ export default class Settings extends AlertableComponent{
                         </>
                     }
                     buttons={[
-                        <Button
+                        <AdminButton
                             className="mui-button"
                             onClick={()=>this.changeBranchEditorData('open', false)}
-                        >Annuler</Button>,
-                        <Button
+                        >Annuler</AdminButton>,
+                        <AdminButton
                             className="mui-button"
                             variant="contained"
                             disabled={!this.state.branchCreator.name.length || !this.state.branchCreator.domain.length}
                             onClick={()=> this.commitBranch()}
-                        >Enregistrer</Button>
+                        >Enregistrer</AdminButton>
                     ]}
                 />
             </>
@@ -640,28 +622,26 @@ export default class Settings extends AlertableComponent{
         if(!target){
             return (
                 <div className="ui-container ui-size-fluid ui-all-center">
-                    <CircularProgress/>
+                    <Spinner/>
                 </div>
             );
         }
         const data = this.state[target+'s'];
         return  (
             <div className="ui-container ui-size-fluid">
-                <List className="ui-container ui-size-fluid">
+                <ul className="ui-container ui-size-fluid">
                     {data.map((data)=>{
                         return (
-                            <ListItem key={data.id}>
-                                <FormControlLabel
-                                    control={<Checkbox
-                                        checked={this.isChecked(data, target)}
-                                        onChange={(e)=>this.check(data, !this.isChecked(data,target), target)}
-                                    />}
+                            <li key={data.id} className="flex w-full items-center gap-4 px-4 py-2">
+                                <AdminCheckbox
+                                    checked={this.isChecked(data, target)}
+                                    onChange={()=>this.check(data, !this.isChecked(data,target), target)}
                                     label={data.title}
                                 />
-                            </ListItem>
+                            </li>
                         )
                     })}
-                </List>
+                </ul>
             </div>
         );
     }
@@ -722,13 +702,13 @@ export default class Settings extends AlertableComponent{
                         <div className="ui-container ui-size-fluid ui-unwrap">
                             <h1 className="ui-element ui-size-8 ellipsis-text">Gestion du site web </h1>
                             <div className="ui-container ui-size-4">
-                                <Button
+                                <AdminButton
                                     className="mui-button"
                                     startIcon={<Icon icon="save"/>}
                                     onClick={()=>this.commit()}
                                 >
                                     Enregistrer
-                                </Button>
+                                </AdminButton>
                             </div>
                         </div>
                         <Field
@@ -739,12 +719,12 @@ export default class Settings extends AlertableComponent{
                         />
                     </div>
                     <div className="ui-container ui-size-fluid ui-scroll-y">
-                        <List className="ui-size-fluid">
+                        <ul className="ui-size-fluid">
                             {!Management.isGranted(302) ? null :this.visibilitiesSettings()}
                             {!Management.isGranted(301) ? null : this.punchlineSettings()}
                             {!Management.isGranted(300) ? null :this.billboardSettings()}
                             {!Management.isGranted(409) ? null :this.branchSettings()}
-                        </List>
+                        </ul>
                     </div>
                 </div>
                 {this.renderDialog()}

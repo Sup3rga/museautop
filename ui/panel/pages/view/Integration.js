@@ -1,6 +1,10 @@
 "use client";
 import AlertableComponent from "./AlertableComponent";
-import {Button, Checkbox, Chip, CircularProgress, FormControlLabel, IconButton, TextField} from "@mui/material";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
+import {AdminChip} from "../../../../components/admin/controls/admin-chip";
+import {AdminTextField} from "../../../../components/admin/controls/admin-text-field";
+import {AdminCheckbox} from "../../../../components/admin/controls/admin-toggles";
+import {Spinner} from '@heroui/react';
 import {Icon} from "../../components/Header";
 import Writing from "./Writing";
 import Management from "../../utils/Management";
@@ -279,28 +283,23 @@ export default class Integration extends AlertableComponent{
                         variant="outlined"
                         className="ui-size-8"
                         onChange={(e)=>this.changeValue('branchSelected',e.target.value)}
-                        size="small"
                         value={this.state.branchSelected}
                         list={this.branches}
                     />
                     <span className="ui-element ui-size-1"/>
-                    <Button
-                        sx={{
-                            backgroundColor: '#ccc',
-                            color: '0b1a2d',
-                            textTransform: 'capitalize'
-                        }}
+                    <AdminButton
+                        variant="outlined"
                         className="ui-size-10"
                         disabled={!this.state.branchSelected}
                         onClick={()=>this.addBranch()}
                     >
                         <Icon icon="plus"/> Assigner à cette filiale
-                    </Button>
+                    </AdminButton>
                 </div>
                 <div className="ui-container ui-size-fluid branch">
                     {
                         this.state.branches.map((index)=>{
-                            return <Chip
+                            return <AdminChip
                                 variant={this.state.currentBranch == index ? 'filled' : 'outlined'}
                                 label={this.branches[index]}
                                 onDelete={()=>this.removeBranch(index)}
@@ -317,9 +316,9 @@ export default class Integration extends AlertableComponent{
                                 Assignation de privilèges
                             </h2>
                             <div className="ui-container ui-size-fluid privilegies-list ui-horizontal-left">
-                                <FormControlLabel
-                                    disabled={true}
-                                    control={<Checkbox defaultChecked />}
+                                <AdminCheckbox
+                                    disabled
+                                    defaultChecked
                                     label={this.state.privilegesDesc[0]}
                                 />
                                 {
@@ -333,13 +332,11 @@ export default class Integration extends AlertableComponent{
                                         return (
                                             <>
                                                 <div key={key} className="ui-container ui-size-fluid privileges-group">
-                                                    <FormControlLabel
+                                                    <AdminCheckbox
                                                         key={name}
-                                                        control={<Checkbox
-                                                            checked={state == 2}
-                                                            indeterminate={state == 1}
-                                                            onChange={(e)=>this.checkAll(name, state)}
-                                                        />}
+                                                        checked={state == 2}
+                                                        indeterminate={state == 1}
+                                                        onChange={()=>this.checkAll(name, state)}
                                                         label={name}
                                                     />
                                                 </div>
@@ -348,14 +345,11 @@ export default class Integration extends AlertableComponent{
                                                         this.groups[name].map((index)=>{
                                                             return (
                                                                 <div className="ui-container ui-size-fluid privilege">
-                                                                    <FormControlLabel
+                                                                    <AdminCheckbox
                                                                         disabled={index == intervals[0]}
                                                                         key={index}
-                                                                        control={
-                                                                            <Checkbox
-                                                                                checked={(index == intervals[0] && state > 0) || (this.isChecked(index))}
-                                                                                onChange={(e)=>this.setChoice(index, e.target.checked)}
-                                                                            />}
+                                                                        checked={(index == intervals[0] && state > 0) || (this.isChecked(index))}
+                                                                        onChange={(checked)=>this.setChoice(index, checked)}
                                                                         label={this.state.privilegesDesc[index]}
                                                                     />
                                                                 </div>
@@ -385,10 +379,8 @@ export default class Integration extends AlertableComponent{
                         Intégration de membre
                     </h1>
                     <div className="ui-size-fluid ui-md-size-4 ui-horizontal-right">
-                        <Button
-                            sx={{
-                                textTransform: 'capitalize'
-                            }}
+                        <AdminButton
+                            variant="contained"
                             disabled={
                                 !ready || this.state.nicknameStatus !== 2 ||
                                 this.state.emailStatus !== 2
@@ -397,25 +389,23 @@ export default class Integration extends AlertableComponent{
                             onClick={()=>this.submit()}
                         >
                             Enregistrer les informations
-                        </Button>
+                        </AdminButton>
                     </div>
                 </div>
                 <div className="ui-container ui-fluid ui-scroll-y ui-all-center">
                     <div className="ui-element form ui-size-fluid ui-md-size-6">
                         <div className="ui-container ui-size-fluid ui-md-size-6 wrapper">
-                            <TextField
+                            <AdminTextField
                                 className="ui-size-fluid"
                                 label="Le Prénom"
-                                size="small"
                                 value={this.state.firstname}
                                 onChange={(e)=>this.changeValue('firstname', Constraint.toFormalName(e.target.value))}
                             />
                         </div>
                         <div className="ui-container ui-size-fluid ui-md-size-6 wrapper">
-                            <TextField
+                            <AdminTextField
                                 className="ui-size-fluid"
                                 label="Le nom"
-                                size="small"
                                 value={this.state.lastname}
                                 onChange={(e)=>this.changeValue('lastname', Constraint.toFormalName(e.target.value))}
                             />
@@ -424,13 +414,12 @@ export default class Integration extends AlertableComponent{
                             <Writing.TextField
                                 className="ui-size-fluid"
                                 label="Pseudo"
-                                size="small"
                                 placeholder="Exemple: my.pseudo"
                                 helperText={this.nickNameReport[this.state.nicknameStatus]}
                                 value={this.state.nickname}
                                 endIcon={
                                     this.state.checkingNicknameStatus ?
-                                    <CircularProgress size="14px"/> :
+                                    <Spinner size="sm"/> :
                                         !this.state.nicknameStatus ? null :
                                             <Icon mode="ion" icon={
                                                 this.state.nicknameStatus == 1 ? "alert-circled" : "android-done"
@@ -461,7 +450,6 @@ export default class Integration extends AlertableComponent{
                                 <Writing.TextField
                                     className="ui-size-fluid"
                                     label={this.state.self ? "Nouveau mot de passe" : "Mot de passe"}
-                                    size="small"
                                     value={this.state.password}
                                     type={this.state.showPassword ? 'text' : 'password'}
                                     helperText={!this.state.self ? null : "Vous pouvez modifier votre mot de passe si vous le voulez."}
@@ -478,12 +466,11 @@ export default class Integration extends AlertableComponent{
                             <Writing.TextField
                                 className="ui-size-fluid"
                                 label="Adresse e-mail"
-                                size="small"
                                 placeholder="Exemple: myname@webmail.com"
                                 helperText={this.emailReport[this.state.emailStatus]}
                                 endIcon={
                                     this.state.checkingEmailStatus ?
-                                        <CircularProgress size="14px"/> :
+                                        <Spinner size="sm"/> :
                                         !this.state.emailStatus ? null :
                                             <Icon mode="ion" icon={
                                                 this.state.emailStatus == 1 ? "alert-circled" : "android-done"

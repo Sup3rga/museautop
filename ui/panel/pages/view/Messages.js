@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import {Avatar, Chip} from "@mui/material";
+import {AdminChip} from "../../../../components/admin/controls/admin-chip";
 import {Icon} from "../../components/Header";
 import {EmptyView} from "../widget/BlankLoader";
 import Events from "../../utils/Events";
@@ -83,7 +83,7 @@ export default class Messages extends AlertableComponent{
                     <h1 className="ui-container ui-size-fluid">
                        Messagerie
                     </h1>
-                    <Chip
+                    <AdminChip
                         variant={this.state.perdate ? 'filled' : 'outlined'}
                         icon={<Icon mode="ion" icon={this.state.perdate ? "eye" : 'eye-disabled'}/>}
                         label="Par Date"
@@ -93,7 +93,7 @@ export default class Messages extends AlertableComponent{
                             this.changeValue('perdate', !this.state.perdate)
                         }}
                     />
-                    <Chip
+                    <AdminChip
                         variant={this.state.pername ? 'filled' : 'outlined'}
                         icon={<Icon mode="ion" icon={this.state.pername ? "eye" : 'eye-disabled'}/>}
                         label="Par nom du client"
@@ -103,7 +103,7 @@ export default class Messages extends AlertableComponent{
                             this.changeValue('pername', !this.state.perdate)
                         }}
                     />
-                    <Chip
+                    <AdminChip
                         icon={<Icon icon={this.state.desc ? 'sort-alpha-down' : 'sort-alpha-down-alt'}/>}
                         className={"sort-chip icon"}
                         onClick={()=>this.changeValue('desc', !this.state.desc)}

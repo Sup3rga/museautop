@@ -2,7 +2,8 @@
 import React from "react";
 import {Icon} from "../../components/Header";
 import Route from "../../utils/Route";
-import {Avatar, Chip, IconButton, SpeedDial, SpeedDialIcon} from "@mui/material";
+import {AdminChip} from "../../../../components/admin/controls/admin-chip";
+import {AdminFab} from "../../../../components/admin/controls/admin-fab";
 import Field from "../../components/Field";
 import AlertableComponent from "./AlertableComponent";
 import Management from "../../utils/Management";
@@ -63,12 +64,11 @@ function ManagerRow(props){
                      !props.status[Main.branch] ? null
                      :
                      props.status[Main.branch].map((status,key)=>{
-                         return <Chip
+                         return <AdminChip
                              variant="filled"
                              key={key}
                              label={status}
-                             sx={{margin: ".2em"}}
-                             size="small"
+                             className="m-[.2em]"
                          />
                      })
              }
@@ -247,15 +247,7 @@ export default class Communauty extends AlertableComponent{
                         this.changeValue('showAuth', 0);
                     }}
                 />
-                <SpeedDial
-                    sx={{ position: 'absolute', bottom: 70, right: 16 }}
-                    icon={<SpeedDialIcon/>}
-                    ariaLabel={"ok"}
-                    onClick={()=>{
-                       Route.pushState("./communauty/integration")
-                    }}
-                >
-                </SpeedDial>
+                <AdminFab label="Intégration" onClick={()=>Route.pushState("./communauty/integration")}/>
                 {this.renderDialog()}
             </div>
         )

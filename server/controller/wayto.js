@@ -14,6 +14,16 @@ const defaultQuery = ['cmid', 'bhid','cmtk'];
 const privileges = require('../data/Privileges');
 const Client = require("../data/Client");
 const {splitIntoSections} = require('../utils/ArticleSections');
+const {Pdo} = require('../utils/Connect');
+
+const REPORTS_PRIVILEGE = 405;
+// Values are interpolated into SQL: only these constants may ever reach a query.
+const VISITOR_PERIODS = {
+    hourly: {format: '%Y-%m-%d %Hh', range: '24 hour'},
+    daily: {format: '%Y-%m-%d', range: '30 day'},
+    monthly: {format: '%Y-%m', range: '12 month'}
+};
+const ARTICLE_METRICS = ['views', 'likes', 'dislikes', 'visites'];
 
 const Wayto = {};
 
@@ -1152,6 +1162,77 @@ Wayto.getVisiteStats = async()=>{
         code: error ? code.ERROR : code.SUCCESS,
         data
     });
+}
+
+Wayto.authorizeReports = async ({cmid, cmtk, bhid})=>{
+    if(!(await Manager.checkAuthentification(cmid, cmtk))) {
+        return code.LOGOUT;
+    }
+    const manager = await Manager.getById(cmid);
+    if(!manager || !manager.active || !manager.hasAccess(REPORTS_PRIVILEGE, bhid)) {
+        return code.INSUFFICIENT_PRIVILEGE;
+    }
+    return code.SUCCESS;
+}
+
+const fetchRows = async (sql, params = {})=>{
+    const request = await Pdo.prepare(sql).execute(params);
+    const rows = [];
+    let row;
+    while((row = request.fetch())){
+        rows.push(row);
+    }
+    return rows;
+}
+
+const fetchTotal = async (sql, params)=>{
+    const [row] = await fetchRows(sql, params);
+    return Number(row?.total ?? 0);
+}
+
+Wayto.getDashboardMetrics = async (branch)=>{
+    const [current, today, visits, articles, published, users] = await Promise.all([
+        fetchTotal('select count(*) as total from visitors where last_seen >= NOW() - interval 5 minute'),
+        fetchTotal('select count(*) as total from visitors where DATE(last_seen) = CURDATE()'),
+        fetchTotal('select sum(visites) as total from visitors'),
+        fetchTotal('select count(*) as total from articles where branch=:branch', {branch}),
+        fetchTotal('select count(*) as total from articles where branch=:branch and post_on <= NOW()', {branch}),
+        fetchTotal("select count(*) as total from manager where active='1'")
+    ]);
+    return {
+        visitors: {current, today, visits},
+        articles: {total: articles, published},
+        users: {active: users}
+    };
+}
+
+// The visitors table only keeps each visitor's last visit,
+// so a bucket counts the visitors last seen during it.
+Wayto.getVisitorAnalytics = async (period)=>{
+    const {format, range} = VISITOR_PERIODS[period];
+    const rows = await fetchRows(`
+        select DATE_FORMAT(last_seen, '${format}') as label, count(*) as total
+        from visitors
+        where last_seen >= NOW() - interval ${range}
+        group by label
+        order by label
+    `);
+    return rows.map((row)=> ({label: row.label, visitors: Number(row.total)}));
+}
+
+Wayto.getArticlePerformance = async (branch, metric, limit)=>{
+    if(!ARTICLE_METRICS.includes(metric)){
+        throw new Error('Unknown article metric');
+    }
+    const rows = await fetchRows(`
+        select a.id, a.title, a.slug, s.${metric} as total
+        from articles a
+        inner join interaction s on s.id = a.stats
+        where a.branch = :branch
+        order by total desc
+        limit :limit
+    `, {branch, limit});
+    return rows.map(({id, title, slug, total})=> ({id, title, slug, value: Number(total)}));
 }
 
 module.exports = Wayto;

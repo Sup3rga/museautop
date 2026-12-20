@@ -3,7 +3,7 @@ import React from 'react';
 import BlankLoader, {EmptyView} from "../widget/BlankLoader";
 import {Icon} from "../../components/Header";
 import Management from "../../utils/Management";
-import {Button} from "@mui/material";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
 import Route from "../../utils/Route";
 import AlertableComponent from "./AlertableComponent";
 import Events from "../../utils/Events";
@@ -33,10 +33,9 @@ class Draft extends React.Component{
                         </div>
                 }
                 <div className="ui-container ui-size-fluid actions">
-                    <Button
+                    <AdminButton
                         variant="text"
                         color="error"
-                        size="small"
                         startIcon={<Icon icon="trash"/>}
                         onClick={()=>{
                             if(onDelete){
@@ -45,15 +44,14 @@ class Draft extends React.Component{
                         }}
                     >
                         Supprimer
-                    </Button>
+                    </AdminButton>
                     <Link href={Ressources.setupRef("/writing/new/dft-"+id)}>
-                        <Button
+                        <AdminButton
                             variant="text"
-                            size="small"
                             startIcon={<Icon icon="pen"/>}
                         >
                             Continuer
-                        </Button>
+                        </AdminButton>
                     </Link>
                 </div>
             </div>
@@ -112,12 +110,12 @@ export default class ArticlesDraft extends AlertableComponent{
                                     manual: true,
                                     content: 'Cet article sera supprimé',
                                     actions: [
-                                        <Button
+                                        <AdminButton
                                             onClick={()=>{
                                                 this.toggleDialog({open: false})
                                             }}
-                                        >Annuler</Button>,
-                                        <Button
+                                        >Annuler</AdminButton>,
+                                        <AdminButton
                                             color="error"
                                             variant="contained"
                                             onClick={()=>{
@@ -125,7 +123,7 @@ export default class ArticlesDraft extends AlertableComponent{
                                                Management.removeDraft(id);
                                                this.fetch();
                                             }}
-                                        >Oui</Button>
+                                        >Oui</AdminButton>
                                     ]
                                 })
                                 // Management.removeDraft(id);

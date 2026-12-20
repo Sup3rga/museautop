@@ -1,17 +1,11 @@
 "use client";
 import React,{Component} from "react";
 import {Icon} from "../../components/Header";
-import {
-    Autocomplete,
-    Button,
-    FormControl, InputAdornment,
-    InputLabel,
-    MenuItem,
-    Select,
-    SpeedDial,
-    SpeedDialAction,
-    SpeedDialIcon, TextField
-} from "@mui/material";
+import {AdminButton} from "../../../../components/admin/controls/admin-button";
+import {AdminComboBox} from "../../../../components/admin/controls/admin-combobox";
+import {AdminFab} from "../../../../components/admin/controls/admin-fab";
+import {AdminSelect} from "../../../../components/admin/controls/admin-select";
+import {AdminTextField} from "../../../../components/admin/controls/admin-text-field";
 import Route from "../../utils/Route";
 import BlankLoader, {EmptyView} from "../widget/BlankLoader";
 import Main from "../Main";
@@ -69,69 +63,31 @@ export default class Writing extends AlertableComponent{
     }
 
     static RenderSelect(props){
-        let {list} = props;
-        return (
-            <FormControl fullWidth>
-                <InputLabel id="demo-simple-select-label">{props.label}</InputLabel>
-                <Select {...props}>
-                    {
-                        Object.keys(list).map((key,index)=>{
-                            return <MenuItem value={key} key={index}>{list[key]}</MenuItem>
-                        })
-                    }
-                </Select>
-            </FormControl>
-        )
+        return <AdminSelect {...props}/>;
     }
 
     static TextField(props){
-        const startIcon = !props.startIcon ? null :  (
-                <InputAdornment>
-                    {props.startIcon}
-                </InputAdornment>
-            ),
-            endIcon = !props.endIcon ? null :  (
-                <InputAdornment>
-                    {props.endIcon}
-                </InputAdornment>
-            );
-        return (
-            <TextField
-                {...props}
-                InputProps={{
-                    startAdornment: startIcon,
-                    endAdornment: endIcon
-                }}
-            />
-        );
+        return <AdminTextField {...props}/>;
     }
 
     static AutoCompletion(props){
-        const {options = []} = props;
-        return (
-            <Autocomplete
-                freeSolo
-                id="free-solo-2-demo"
-                disableClearable
-                value={props.value ? props.value : null}
-                className={props.className}
-                options={options}
-                renderInput={(params) => {
-                    return (
-                            <Writing.TextField
-                                {...params}
-                                label={props.label}
-                                placeholder={props.placeholder ? props.placeholder.toString() : null}
-                                onChange={props.onChange ? props.onChange : null}
-                                onBlur={props.onBlur ? props.onBlur : null}
-                                type={props.type ? props.type : 'text'}
-                                startIcon={props.startIcon}
-                                endIcon={props.endIcon}
-                            />
-                        )
-                }}
-            />
-        )
+        return <AdminComboBox {...props}/>;
+    }
+
+    getFabActions(){
+        const actions = [{
+            label: "Nouvel article",
+            icon: <Icon icon="feather"/>,
+            onClick: ()=>location.href = './writing/new'
+        }];
+        if(Management.isGranted(4)){
+            actions.push({
+                label: "Catégorie",
+                icon: <Icon icon="layer-group"/>,
+                onClick: ()=>location.href = './writing/category'
+            });
+        }
+        return actions;
     }
 
     render() {
@@ -149,7 +105,6 @@ export default class Writing extends AlertableComponent{
                             className="ui-element ui-size-fluid field"
                             label = "Catégorie"
                             value = {this.state.currentCategory}
-                            sx={{height: 40}}
                             list = {this.state.categories}
                             onChange={(e)=>{
                                 this.setState(state=>{ return {...state, currentCategory: e.target.value} });
@@ -159,9 +114,9 @@ export default class Writing extends AlertableComponent{
                     {
                         !this.state.draft ? null:
                         <Link href={"./writing/draft"}>
-                            <Button color="warning">
+                            <AdminButton color="warning">
                                 Brouillons ({this.state.draft})
-                            </Button>
+                            </AdminButton>
                         </Link>
                     }
                 </div>
@@ -194,27 +149,7 @@ export default class Writing extends AlertableComponent{
                         }
                     </div>
                 </div>
-                <SpeedDial sx={{ position: 'absolute', bottom: 70, right: 16 }}
-                    icon={<SpeedDialIcon/>}
-                    ariaLabel={"ok"}>
-                    <SpeedDialAction
-                        name="new"
-                        sx={{width: 50, height: 50}}
-                        icon={<Icon icon="feather" className={"text-3xl"}/>}
-                        title={"Nouvel article"}
-                        onClick={()=>location.href = './writing/new'}
-                    />
-                    {
-                        !Management.isGranted(4) ? null:
-                        <SpeedDialAction
-                            title="Catégorie"
-                            name="category"
-                            sx={{width: 50, height: 50}}
-                            icon={<Icon icon="layer-group" className={"text-3xl"}/>}
-                            onClick={()=>location.href = './writing/category'}
-                        />
-                    }
-                </SpeedDial>
+                <AdminFab label="Créer" actions={this.getFabActions()}/>
             </div>
         );
     }

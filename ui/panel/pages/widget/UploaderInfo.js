@@ -1,6 +1,7 @@
 import React from 'react';
 import Main from "../Main";
-import {Box, CircularProgress, LinearProgress} from "@mui/material";
+import {Spinner} from "@heroui/react";
+import {AdminProgress} from "../../../../components/admin/controls/admin-progress";
 
 export default class UploaderInfo extends React.Component{
     constructor(props) {
@@ -19,7 +20,7 @@ export default class UploaderInfo extends React.Component{
                 content = {(
                     <div className="ui-container upload-info ui-size-fluid ui-horizontal-center">
                         <div className="ui-container ui-size-fluid wrapping ui-vertical-center">
-                            {withLoader ? <CircularProgress size={25}/> : null}
+                            {withLoader ? <Spinner size="md"/> : null}
                             <div className="ui-container wrapping text">
                                 {text}
                             </div>
@@ -32,12 +33,9 @@ export default class UploaderInfo extends React.Component{
                         }
                         {
                             !nullDisplay && progression <= 0 ? null:
-                            <Box width={{width: '100%', padding: '.5em 0'}}>
-                                <LinearProgress
-                                    variant={progression ? 'determinate' : 'indeterminate'}
-                                    value={progression}
-                                />
-                            </Box>
+                            <div className="w-full py-[.5em]">
+                                <AdminProgress value={progression}/>
+                            </div>
                         }
                     </div>
                 )}

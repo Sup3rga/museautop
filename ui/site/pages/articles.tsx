@@ -1,27 +1,47 @@
 "use client";
 
+import {useState} from "react";
 import Category from "@/server/data/Category";
 import Articles from "@/server/data/Articles";
-import {motion} from "framer-motion"
-import ArticleCard from "@/ui/site/partials/article-card";
+import ArticleResults from "@/ui/site/partials/article-results";
 import ThemeCloud, {ThemeCount} from "@/ui/site/partials/theme-cloud";
-import {useInfiniteScroll} from "@/hooks/use-infinite-scroll";
-
-const PAGE_SIZE = 10;
+import {filterArticles} from "@/lib/article-search";
 
 interface _ArticlesProps{
     totalArticles: number
     themes: ThemeCount[]
     categories: Category[]
     articles: Articles[]
+    initialTheme: string
 }
-export default function ArticlesPage({totalArticles, themes, categories, articles} : _ArticlesProps){
-    const {visibleCount, hasMore, loadMore, sentinelRef} = useInfiniteScroll(articles.length, PAGE_SIZE);
+export default function ArticlesPage({totalArticles, themes, categories, articles, initialTheme} : _ArticlesProps){
+    const [query, setQuery] = useState("");
+    const [theme, setTheme] = useState(initialTheme);
+    const results = filterArticles(articles, query, theme);
+    const isFiltered = query.trim() !== "" || theme !== "";
+    const emptyMessage = isFiltered
+        ? "Aucun article ne correspond. Essayez un autre mot ou retirez le thème."
+        : "Aucun article pour le moment. Revenez bientôt.";
     return (
         <div id="articles" className="page">
             <header className="archive-masthead">
                 <h1 className="archive-title">Tous les articles</h1>
                 <p className="archive-count">{totalArticles} articles publiés, mis à jour en continu.</p>
+                <form role="search" className="archive-search" onSubmit={(event) => event.preventDefault()}>
+                    <input
+                        type="search"
+                        value={query}
+                        onChange={(event) => setQuery(event.target.value)}
+                        placeholder="Rechercher un titre, un artiste, un auteur"
+                        aria-label="Rechercher un article"
+                    />
+                </form>
+                {isFiltered && (
+                    <p className="archive-status" role="status">
+                        {results.length} résultat(s){theme && ` pour #${theme}`}
+                        <button type="button" onClick={() => { setQuery(""); setTheme(""); }}>Tout afficher</button>
+                    </p>
+                )}
             </header>
 
             <div className="filter-bar hidden!">
@@ -37,22 +57,10 @@ export default function ArticlesPage({totalArticles, themes, categories, article
                 {themes.length > 0 && (
                     <aside className="archive-themes" aria-labelledby="archive-themes-title">
                         <h2 id="archive-themes-title">Thèmes</h2>
-                        <ThemeCloud themes={themes}/>
+                        <ThemeCloud themes={themes} activeTheme={theme} onSelect={setTheme}/>
                     </aside>
                 )}
-                <div className="archive-grid">
-                    {articles.length === 0 && (
-                        <p className="archive-empty">Aucun article pour le moment. Revenez bientôt.</p>
-                    )}
-                    {articles.slice(0, visibleCount).map((article, index) => (
-                        <ArticleCard article={article} position={index + 1} key={article.id}/>
-                    ))}
-                    {hasMore && (
-                        <div ref={sentinelRef} className="archive-more">
-                            <button type="button" onClick={loadMore}>Voir plus d&apos;articles</button>
-                        </div>
-                    )}
-                </div>
+                <ArticleResults key={`${theme}|${query}`} articles={results} emptyMessage={emptyMessage}/>
             </div>
         </div>
 

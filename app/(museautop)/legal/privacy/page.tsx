@@ -11,7 +11,7 @@ const sections = [
     {
         id: "responsable",
         title: "Qui est responsable",
-        text: "Museautop, à Cap-Haïtien (Haïti), est responsable des données traitées sur ce site. Vous pouvez nous écrire à musautop5@gmail.com.",
+        text: "Musautop, à Cap-Haïtien (Haïti), est responsable des données traitées sur ce site. Vous pouvez nous écrire à musautop5@gmail.com.",
     },
     {
         id: "donnees",

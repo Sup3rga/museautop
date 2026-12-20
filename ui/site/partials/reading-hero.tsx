@@ -1,6 +1,7 @@
 'use client';
 
 import {motion} from "framer-motion";
+import Link from "next/link";
 import Articles from "@/server/data/Articles";
 import {streaming} from "@/ui/lib/streamuing";
 import Ressources from "@/ui/utils/Ressources";
@@ -64,7 +65,9 @@ export default function ReadingHero({article, themes}: ReadingHeroProps) {
             <div className="article-hero-left">
                 <motion.div layoutId={`article-themes-${article.id}`} className="article-tag-line">
                     <span className="tag-category">{article.category.name}</span>
-                    {themes.map((theme) => <span key={theme} className="tag-secondary">{theme}</span>)}
+                    {themes.filter(Boolean).map((theme) => (
+                        <Link key={theme} href={{pathname: "/articles", query: {theme}}} className="tag-secondary">#{theme}</Link>
+                    ))}
                 </motion.div>
                 <h1 className="article-title">{article.title}</h1>
                 <p className="article-standfirst">{article.resume}</p>

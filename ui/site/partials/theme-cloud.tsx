@@ -24,7 +24,13 @@ function centerOut(themes: ThemeCount[]) {
     return cloud;
 }
 
-export default function ThemeCloud({themes}: {themes: ThemeCount[]}) {
+type ThemeCloudProps = {
+    themes: ThemeCount[];
+    activeTheme: string;
+    onSelect: (theme: string) => void;
+};
+
+export default function ThemeCloud({themes, activeTheme, onSelect}: ThemeCloudProps) {
     const counts = themes.map((theme) => theme.count);
     const min = Math.min(...counts);
     const max = Math.max(...counts);
@@ -32,12 +38,16 @@ export default function ThemeCloud({themes}: {themes: ThemeCount[]}) {
     return (
         <ul className="theme-cloud">
             {centerOut(themes).map((theme) => (
-                <li
-                    key={theme.name}
-                    className={`theme-word theme-word-${getLevel(theme.count, min, max)}`}
-                    title={`${theme.count} article(s)`}
-                >
-                    {theme.name}
+                <li key={theme.name} className={`theme-word theme-word-${getLevel(theme.count, min, max)}`}>
+                    <button
+                        type="button"
+                        className="theme-button"
+                        title={`${theme.count} article(s)`}
+                        aria-pressed={theme.name === activeTheme}
+                        onClick={() => onSelect(theme.name === activeTheme ? "" : theme.name)}
+                    >
+                        #{theme.name}
+                    </button>
                 </li>
             ))}
         </ul>

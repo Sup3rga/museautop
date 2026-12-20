@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect, useRef} from "react";
+import Link from "next/link";
 import Articles from "@/server/data/Articles";
 import {setVisites} from "@/app/(museautop)/actions";
 import {ArticleSection} from "@/hooks/useArticleLazyLoad";
@@ -27,7 +28,9 @@ function ArticleFooter({article, themes}: {article: Articles; themes: string[]})
     return (
         <>
             <div className="article-tags">
-                {themes.map((theme) => <span key={theme} className="article-tag-pill">{theme}</span>)}
+                {themes.filter(Boolean).map((theme) => (
+                    <Link key={theme} href={{pathname: "/articles", query: {theme}}} className="article-tag-pill">#{theme}</Link>
+                ))}
             </div>
             {author && (
                 <div className="author-card">
@@ -58,7 +61,7 @@ export default function Reading({themes, article, sections, similars}: ReadingPr
         <>
             <ReadingHero article={article} themes={themes}/>
             <div className="article-body-layout flex! flex-col! lg:flex-row!">
-                <article ref={contentRef} id="article-content" className="article-content lg:px-8! lg:pt-20! lg:pb-16! p-8! flex-[3]">
+                <article ref={contentRef} id="article-content" className="article-content lg:px-8! lg:pt-20! lg:pb-16! px-0! py-8! flex-[3]">
                     <ReadingBody key={article.slug} slug={article.slug} coverPath={article.caption} sections={sections}/>
                     <ArticleFooter article={article} themes={allThemes}/>
                 </article>

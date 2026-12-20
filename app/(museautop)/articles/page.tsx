@@ -6,7 +6,10 @@ export const metadata : Metadata = {
     title: "Articles",
     description: "Retrouvez les actualités de la culture musicale ici, chez nous et bien mieux qu'ailleurs !"
 }
-export default async function Page(){
+type PageProps = {searchParams: Promise<{theme?: string}>};
+
+export default async function Page({searchParams} : PageProps){
+    const {theme = ""} = await searchParams;
     const {data} = await Wayto.getArticlesPageData();
-    return <ArticlesPage {...data}/>
+    return <ArticlesPage key={theme} initialTheme={theme} {...data}/>
 }

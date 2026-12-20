@@ -200,13 +200,19 @@ body {
 .archive-themes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .theme-cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; text-align: center; font-family: var(--ff-title); line-height: 1.1; }
 .theme-word { max-width: 100%; overflow-wrap: anywhere; }
+.theme-button { font: inherit; color: inherit; background: none; border: 0; padding: 2px 0; cursor: pointer; }
+.theme-button:hover, .theme-button[aria-pressed="true"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.archive-search { max-width: 520px; margin: 24px auto 0; }
+.archive-search input { width: 100%; padding: 12px 4px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent; font-family: var(--ff-ui); font-size: 16px; }
+.archive-status { margin-top: 16px; font-family: var(--ff-ui); font-size: 14px; }
+.archive-status button { margin-left: 12px; text-decoration: underline; cursor: pointer; }
 .theme-word-1 { font-size: 14px; color: var(--muted); }
 .theme-word-2 { font-size: 17px; font-style: italic; }
 .theme-word-3 { font-size: 22px; font-weight: 700; }
 .theme-word-4 { font-size: 29px; font-style: italic; font-weight: 700; }
 .theme-word-5 { font-size: 38px; font-weight: 900; color: var(--accent); }
 @media (min-width: 1024px) {
-    .archive-body-split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: start; }
+    .archive-body-split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
     .archive-body-split .archive-grid { grid-column: 1; grid-row: 1; }
     .archive-themes { grid-column: 2; grid-row: 1; position: sticky; top: 130px; max-height: calc(100vh - 150px); overflow-y: auto; margin: 0; padding: 0 0 0 24px; border-block: 0; border-left: 1px solid var(--ink); }
     .archive-themes h2 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 16px; text-align: center; font-family: var(--ff-title); font-size: 22px; font-weight: 900; }

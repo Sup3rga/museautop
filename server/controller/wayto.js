@@ -1121,9 +1121,18 @@ Wayto.getReadingPageData = async(slug)=>{
         data: article == null ? null : {
             themes: article.theme.split(/ *, */),
             article: await article.data(true),
+            sections: splitIntoSections(article.content),
             similars
         }
     });
+}
+
+Wayto.getArticleSections = async(slug, ids)=>{
+    const article = await Articles.getBySlug(slug);
+    if(article == null || !article.published){
+        return null;
+    }
+    return splitIntoSections(article.content).filter((section)=> ids.includes(section.id));
 }
 
 Wayto.getVisiteStats = async()=>{

@@ -2,10 +2,11 @@
 
 import Category from "@/server/data/Category";
 import Articles from "@/server/data/Articles";
-import Link from "next/link";
-import AkaDatetime from "@/server/utils/AkaDatetime";
 import {motion} from "framer-motion"
-import Ressources from "@/ui/utils/Ressources";
+import ArticleCard from "@/ui/site/partials/article-card";
+import {useInfiniteScroll} from "@/hooks/use-infinite-scroll";
+
+const PAGE_SIZE = 10;
 
 interface _ArticlesProps{
     totalArticles: number
@@ -14,6 +15,7 @@ interface _ArticlesProps{
     articles: Articles[]
 }
 export default function ArticlesPage({totalArticles, themes, categories, articles} : _ArticlesProps){
+    const {visibleCount, hasMore, loadMore, sentinelRef} = useInfiniteScroll(articles.length, PAGE_SIZE);
     return (
         <div id="articles" className="page">
             <section className="articles-hero">
@@ -40,24 +42,16 @@ export default function ArticlesPage({totalArticles, themes, categories, article
 
             <div className="articles-body flex! flex-col-reverse! lg:flex-row!">
                 <div className="articles-list flex-[3]">
-                    {
-                        articles.map((article, key)=>(
-                            <Link href={`/articles/${article.slug}`} className="article-row" key={article.id}>
-                                <span className="article-row-num">{(key + 1).toString().padStart(2, '0')}</span>
-                                <div className="article-row-body">
-                                    <div className="article-row-content">
-                                        <motion.p layoutId={`article-themes-${article.id}`} className="article-row-tag">{article.category.name} · {article.theme}</motion.p>
-                                        <h3 className="article-row-title">{article.title}</h3>
-                                        {(article.createdBy &&<p className="article-row-meta">{`${article.createdBy.firstname} ${article.createdBy.lastname}`} &nbsp;·&nbsp;
-                                            {Ressources.getDate(article.createdAt, 'dd/mm/yyyy')} &nbsp;·&nbsp;
-                                            {article.duration} min.
-                                        </p>)}
-                                    </div>
-                                    <motion.div layoutId={`article-image-${article.id}`} className={`article-row-img ${key == 0 ? 'first-image' : ''} bg-cover!`} style={{backgroundImage: `url(${article.caption})`}}/>
-                                </div>
-                            </Link>
-                        ))
-                    }
+                    {articles.slice(0, visibleCount).map((article, index) => (
+                        <ArticleCard article={article} position={index + 1} key={article.id}/>
+                    ))}
+                    {hasMore && (
+                        <div ref={sentinelRef} className="flex justify-center py-8">
+                            <button type="button" onClick={loadMore} className="rounded-[6px] border border-[#e5e7eb] px-4 py-2 text-[#1a365d]">
+                                Voir plus d&apos;articles
+                            </button>
+                        </div>
+                    )}
                 </div>
 
                 <aside className="articles-sidebar flex-[1]">

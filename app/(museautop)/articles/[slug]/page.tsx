@@ -56,6 +56,7 @@ export default async function Page({params} : Props){
 
     return (
         <>
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2806045651142292" crossOrigin="anonymous"/>
             <script type="application/ld+json" dangerouslySetInnerHTML={{__html: toJsonLd(article)}}/>
             <Reading
                 themes={themes}

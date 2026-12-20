@@ -11,5 +11,10 @@ type PageProps = {searchParams: Promise<{theme?: string}>};
 export default async function Page({searchParams} : PageProps){
     const {theme = ""} = await searchParams;
     const {data} = await Wayto.getArticlesPageData();
-    return <ArticlesPage key={theme} initialTheme={theme} {...data}/>
+    return (
+        <>
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2806045651142292" crossOrigin="anonymous"/>
+            <ArticlesPage key={theme} initialTheme={theme} {...data}/>
+        </>
+    );
 }

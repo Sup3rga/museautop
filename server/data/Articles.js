@@ -7,7 +7,7 @@ let {Pdo} = require('../utils/Connect'),
     Category = require('./Category'),
     AkaDatetime = require('../utils/AkaDatetime'),
     code = require('../utils/ResponseCode'),
-    {filter,set} = require('../utils/procedures'),
+    {set} = require('../utils/procedures'),
     Sys = require('./Sys');
 const SponsoredData = require("./SponsoredData");
 const {slugNormalizer} = require("../utils/procedures");
@@ -34,6 +34,14 @@ class ArticleImage extends Data{
 
     async data(){
         return Filter.object(this, ['id', 'path', 'article', 'picture']);
+    }
+
+    async detach(){
+        try{
+            await Pdo.prepare("delete from articles_pictures where id=:id").execute({id: this.id});
+        }catch (e) {
+            Channel.logError(e);
+        }
     }
 
     async delete(){
@@ -143,6 +151,27 @@ class ArticleImage extends Data{
     }
 }
 
+// Ranks published articles of the same branch: related first, boosted by freshness
+// and popularity, so the list is still filled when nothing is related.
+const SIMILARS_QUERY = `
+    select b.* from articles a
+    join articles b on b.id != a.id and b.branch = a.branch and b.post_on <= NOW()
+    left join interaction i on i.id = b.stats
+    left join (
+        select id, sum(if(find_in_set('likes', stats), 3, 1)) as score
+        from interaction_registry group by id
+    ) r on r.id = b.stats
+    where a.id = :id
+    order by
+        if(b.category = a.category, 3, 0)
+        + if(LOWER(b.theme) REGEXP :themes, 4, 0)
+        + if(b.post_on >= NOW() - interval 30 day, 2, 0)
+        + if(b.post_on >= NOW() - interval 90 day, 1, 0)
+        + least(ln(1 + coalesce(r.score, 0) + coalesce(i.visites, 0)), 4) desc,
+        b.post_on desc
+    limit 4
+`;
+
 class Articles extends SponsoredData{
     static list = [];
 
@@ -179,7 +208,7 @@ class Articles extends SponsoredData{
         const sys_pref = await Sys.getAll(data.branch);
         if(data.caption) {
             data.caption = await (await ArticleImage.getById(data.caption))?.data();
-            data.caption = data.caption.path;
+            data.caption = data.caption?.path ?? null;
         }
         data.stats = await (await this.getStats()).data(_public);
         if(_public){
@@ -213,21 +242,6 @@ class Articles extends SponsoredData{
         }
         if(this.id && !Filter.contains(this, ['modifiedBy', 'modifiedAt'])){
             return Channel.message({code: code.INVALID});
-        }
-        /**
-         * If it's an update, we must delete ressources which are not indexed from
-         * the new ressources list
-         */
-        if(this.id){
-            let list = ArticleImage.fetchAll(this.id);
-            for(let i in list){
-                if(this.pictures.indexOf(list[i].path) < 0){
-                    list[i].delete();
-                }
-                else{
-                    this.pictures = filter(this.pictures, list[i].path);
-                }
-            }
         }
         //article
         let article = this;
@@ -293,6 +307,12 @@ class Articles extends SponsoredData{
         }
         //We get the ressource list data
         const list = await ArticleImage.fetchAll(article.id);
+        //Images removed from the content are detached; the files stay, they may be used elsewhere
+        for(let picture of list){
+            if(this.pictures.indexOf(picture.path) < 0){
+                await picture.detach();
+            }
+        }
         let new_pict = [...this.pictures];
         for(let picture of list){
             if(new_pict.indexOf(picture.path) >= 0){
@@ -305,12 +325,14 @@ class Articles extends SponsoredData{
         }
         if(this.caption && !/^[0-9]+$/.test(this.caption)) {
             let captionId = null;
-            for (let img of list) {
+            // fetched again: `list` predates the images linked just above
+            const linked = await ArticleImage.fetchAll(article.id);
+            for (let img of linked) {
                 if (img.path === this.caption) {
                     captionId = img.id;
                 }
             }
-            console.log('[After]', this.pictures, list, this.caption, captionId);
+            console.log('[After]', this.pictures, linked, this.caption, captionId);
             this.caption = captionId;
             //Then we update the current Caption
             try {
@@ -474,20 +496,19 @@ class Articles extends SponsoredData{
         return Array.from(counts, ([name, count]) => ({name, count}));
     }
 
+    getThemePattern(){
+        const themes = (this.theme || '').toLowerCase().split(',')
+            .map((theme) => theme.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+            .filter(Boolean);
+        // (?!) never matches: an article without theme shares none
+        return themes.length ? `(^|,) *(${themes.join('|')}) *($|,)` : '(?!)';
+    }
+
     async getSimilars(){
         const list = [];
         try{
-            const req = await Pdo.prepare(`
-                select distinct b.* from articles a, articles b 
-                where 
-                    a.id = :p1 and
-                    a.id != b.id and  (
-                        b.category = a.category or LOWER(b.theme) REGEXP CONCAT(
-                            '(^|,) *(', REPLACE(LOWER(a.theme), ',', '|'), ') *($|,)'
-                        )
-                    )
-                limit 4
-            `).execute({p1: this.id});
+            const req = await Pdo.prepare(SIMILARS_QUERY)
+                .execute({id: this.id, themes: this.getThemePattern()});
             if(req.rowCount){
                 let data;
                 while(data = req.fetch()){

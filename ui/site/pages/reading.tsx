@@ -48,8 +48,6 @@ function ArticleFooter({article, themes}: {article: Articles; themes: string[]})
 export default function Reading({themes, article, sections, similars}: ReadingProps) {
     const contentRef = useRef<HTMLElement>(null);
     const progress = useReadingProgress(contentRef, countView);
-    const similarThemes = similars.flatMap((similar) => similar.theme.split(/ *, */));
-    const allThemes = Array.from(new Set([...themes, ...similarThemes]));
 
     streaming.init(Ressources.apis, {artid: article.id});
 
@@ -63,7 +61,7 @@ export default function Reading({themes, article, sections, similars}: ReadingPr
             <div className="article-body-layout flex! flex-col! lg:flex-row!">
                 <article ref={contentRef} id="article-content" className="article-content lg:px-8! lg:pt-20! lg:pb-16! px-0! py-8! flex-[3]">
                     <ReadingBody key={article.slug} slug={article.slug} coverPath={article.caption} sections={sections}/>
-                    <ArticleFooter article={article} themes={allThemes}/>
+                    <ArticleFooter article={article} themes={themes}/>
                 </article>
                 <ReadingSidebar similars={similars} progress={progress}/>
             </div>
